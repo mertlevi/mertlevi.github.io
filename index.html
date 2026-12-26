@@ -1,1 +1,114 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>Mert Levi | Athlete</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#080d18;color:#f4f7fb;font-family:Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1100px,90%);margin:auto}
+header{height:85px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263247}
+.logo{font-weight:900;letter-spacing:4px;font-size:19px}
+.logo span{color:#d7b56d}
+nav{display:flex;gap:25px;align-items:center}
+nav a{font-size:13px;color:#c5cedd}
+button{background:transparent;border:1px solid #d7b56d;color:white;padding:9px 14px;cursor:pointer}
+.hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+.eyebrow{color:#d7b56d;letter-spacing:4px;font-size:12px}
+h1{font-size:clamp(55px,9vw,100px);line-height:.95;margin:25px 0;letter-spacing:-5px}
+h1 span{display:block;color:#d7b56d}
+.lead{color:#aebbd0;line-height:1.9;max-width:450px}
+.hero-image{height:400px;background:linear-gradient(145deg,#263b59,#101a2b);display:flex;align-items:center;justify-content:center;border:1px solid #34445c}
+.hero-image span{font-size:120px;color:#d7b56d}
+.btn{display:inline-block;margin-top:25px;background:#d7b56d;color:#101827;padding:14px 22px;font-size:12px;font-weight:bold}
+section{padding:80px 0;border-top:1px solid #263247}
+h2{font-size:42px;margin:10px 0 30px}
+.kicker{color:#d7b56d;font-size:12px;letter-spacing:3px}
+.about{color:#aebbd0;line-height:1.9;max-width:700px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:#101a2b;border:1px solid #263247;padding:25px}
+.card strong{display:block;color:#d7b56d;font-size:30px}
+.card p{color:#aebbd0;font-size:12px}
+footer{padding:35px 0;color:#8492a8;font-size:12px}
+@media(max-width:700px){
+.hero{grid-template-columns:1fr;padding:55px 0}
+.hero-image{height:260px}
+nav{gap:10px}
+nav a{font-size:10px}
+.cards{grid-template-columns:1fr}
+h2{font-size:34px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+<div class="logo">MERT <span>LEVI</span></div>
+<nav>
+<a href="#about" data-tr="Hakkımda" data-en="About">Hakkımda</a>
+<a href="#stats" data-tr="Derecelerim" data-en="Records">Derecelerim</a>
+<a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
+<button id="language">EN</button>
+</nav>
+</header>
+
+<main>
+<div class="wrap hero">
+<div>
+<div class="eyebrow" data-tr="ATLETİZM SPORCUSU" data-en="TRACK & FIELD ATHLETE">ATLETİZM SPORCUSU</div>
+<h1>MERT <span>LEVI.</span></h1>
+<p class="lead" data-tr="Disiplin, çalışma ve gelişim. Atletizm yolculuğuma hoş geldin." data-en="Discipline, hard work and progress. Welcome to my athletic journey.">Disiplin, çalışma ve gelişim. Atletizm yolculuğuma hoş geldin.</p>
+<a class="btn" href="#about" data-tr="BENİ TANI →" data-en="DISCOVER MORE →">BENİ TANI →</a>
+</div>
+<div class="hero-image"><span>↗</span></div>
+</div>
+
+<section id="about">
+<div class="wrap">
+<div class="kicker">01 / ABOUT ME</div>
+<h2 data-tr="Ben kimim?" data-en="Who am I?">Ben kimim?</h2>
+<p class="about" data-tr="Ben Mert Levi. Atletizm sporcusuyum ve özellikle uzun atlama branşında kendimi geliştiriyorum. Hedefim her antrenmanda daha iyi olmak, yeni başarılara ulaşmak ve atletizmde kendi hikâyemi yazmak." data-en="I am Mert Levi, a track and field athlete focused on long jump. My goal is to improve with every training session, achieve new milestones and write my own story in athletics.">Ben Mert Levi. Atletizm sporcusuyum ve özellikle uzun atlama branşında kendimi geliştiriyorum. Hedefim her antrenmanda daha iyi olmak, yeni başarılara ulaşmak ve atletizmde kendi hikâyemi yazmak.</p>
+</div>
+</section>
+
+<section id="stats">
+<div class="wrap">
+<div class="kicker">02 / PERFORMANCE</div>
+<h2 data-tr="Performanslarım" data-en="My Records">Performanslarım</h2>
+<div class="cards">
+<div class="card"><strong>—</strong><p data-tr="UZUN ATLAMA" data-en="LONG JUMP">UZUN ATLAMA</p></div>
+<div class="card"><strong>—</strong><p>100 METRE</p></div>
+<div class="card"><strong>—</strong><p data-tr="BAŞARILAR" data-en="ACHIEVEMENTS">BAŞARILAR</p></div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="wrap">
+<div class="kicker">03 / CONTACT</div>
+<h2 data-tr="Bağlantıda kalalım." data-en="Let's connect.">Bağlantıda kalalım.</h2>
+<a class="btn" href="https://github.com/mertlevi">GITHUB ↗</a>
+</div>
+</section>
+</main>
+
+<footer class="wrap">© 2026 MERT LEVI · TRACK & FIELD</footer>
+
+<script>
+let lang="tr";
+document.getElementById("language").onclick=function(){
+lang=lang==="tr"?"en":"tr";
+document.documentElement.lang=lang;
+document.querySelectorAll("[data-tr]").forEach(el=>{
+el.textContent=el.dataset[lang];
+});
+this.textContent=lang==="tr"?"EN":"TR";
+};
+</script>
+</body>
+</html>
+
