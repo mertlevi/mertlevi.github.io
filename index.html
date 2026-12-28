@@ -1,114 +1,230 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>Mert Levi | Athlete</title>
-<style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#080d18;color:#f4f7fb;font-family:Arial,sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1100px,90%);margin:auto}
-header{height:85px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263247}
-.logo{font-weight:900;letter-spacing:4px;font-size:19px}
-.logo span{color:#d7b56d}
-nav{display:flex;gap:25px;align-items:center}
-nav a{font-size:13px;color:#c5cedd}
-button{background:transparent;border:1px solid #d7b56d;color:white;padding:9px 14px;cursor:pointer}
-.hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px}
-.eyebrow{color:#d7b56d;letter-spacing:4px;font-size:12px}
-h1{font-size:clamp(55px,9vw,100px);line-height:.95;margin:25px 0;letter-spacing:-5px}
-h1 span{display:block;color:#d7b56d}
-.lead{color:#aebbd0;line-height:1.9;max-width:450px}
-.hero-image{height:400px;background:linear-gradient(145deg,#263b59,#101a2b);display:flex;align-items:center;justify-content:center;border:1px solid #34445c}
-.hero-image span{font-size:120px;color:#d7b56d}
-.btn{display:inline-block;margin-top:25px;background:#d7b56d;color:#101827;padding:14px 22px;font-size:12px;font-weight:bold}
-section{padding:80px 0;border-top:1px solid #263247}
-h2{font-size:42px;margin:10px 0 30px}
-.kicker{color:#d7b56d;font-size:12px;letter-spacing:3px}
-.about{color:#aebbd0;line-height:1.9;max-width:700px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.card{background:#101a2b;border:1px solid #263247;padding:25px}
-.card strong{display:block;color:#d7b56d;font-size:30px}
-.card p{color:#aebbd0;font-size:12px}
-footer{padding:35px 0;color:#8492a8;font-size:12px}
-@media(max-width:700px){
-.hero{grid-template-columns:1fr;padding:55px 0}
-.hero-image{height:260px}
-nav{gap:10px}
-nav a{font-size:10px}
-.cards{grid-template-columns:1fr}
-h2{font-size:34px}
+<meta name="theme-color" content="#07090e">
+<meta name="description" id="meta-desc" content="Mert Levi — Fenerbahçe Atletizm'de yarışan Türk atletizm sporcusu. Uzun atlama ve 100 metre.">
+<meta name="author" content="Mert Levi">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mertlevi.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mertlevi.github.io/">
+<meta property="og:title" id="og-title" content="Mert Levi | Atletizm Sporcusu">
+<meta property="og:description" id="og-desc" content="Mert Levi — Fenerbahçe Atletizm'de yarışan Türk atletizm sporcusu. Uzun atlama ve 100 metre.">
+<meta property="og:image" content="https://mertlevi.github.io/assets/hero-track.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Mert Levi | Atletizm Sporcusu</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/hero-track.jpg" fetchpriority="high">
+<link rel="stylesheet" href="css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Mert Levi",
+  "url": "https://mertlevi.github.io/",
+  "jobTitle": "Track and field athlete",
+  "nationality": "Turkish",
+  "sport": "Athletics",
+  "memberOf": {
+    "@type": "SportsTeam",
+    "name": "Fenerbahçe Athletics Club",
+    "sport": "Track and field"
+  },
+  "sameAs": ["https://github.com/mertlevi"]
 }
-</style>
+</script>
+<script>
+document.documentElement.classList.add("js");
+try {
+  var storedLang = localStorage.getItem("ml-lang");
+  if (storedLang === "en" || storedLang === "tr") document.documentElement.lang = storedLang;
+} catch (e) {}
+</script>
 </head>
 <body>
-<header class="wrap">
-<div class="logo">MERT <span>LEVI</span></div>
-<nav>
-<a href="#about" data-tr="Hakkımda" data-en="About">Hakkımda</a>
-<a href="#stats" data-tr="Derecelerim" data-en="Records">Derecelerim</a>
-<a href="#contact" data-tr="İletişim" data-en="Contact">İletişim</a>
-<button id="language">EN</button>
-</nav>
+<a class="skip" href="#main" data-i18n="a11y.skip">İçeriğe geç</a>
+
+<header class="site-header" id="header">
+  <div class="wrap header-bar">
+    <a class="brand" href="#top">
+      <span class="monogram" aria-hidden="true">ML</span>
+      <span class="brand-name">Mert Levi</span>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="nav.open" aria-label="Menüyü aç">
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" data-i18n-aria="nav.label" aria-label="Sayfa bölümleri">
+      <a href="#about" data-i18n="nav.about">Hakkımda</a>
+      <a href="#statistics" data-i18n="nav.stats">İstatistikler</a>
+      <a href="#bests" data-i18n="nav.bests">Dereceler</a>
+      <a href="#achievements" data-i18n="nav.achievements">Başarılar</a>
+      <a href="#gallery" data-i18n="nav.gallery">Galeri</a>
+      <a href="#contact" data-i18n="nav.contact">İletişim</a>
+      <div class="lang-switch" role="group" data-i18n-aria="lang.label" aria-label="Dil">
+        <button type="button" data-set-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </nav>
+  </div>
 </header>
 
-<main>
-<div class="wrap hero">
-<div>
-<div class="eyebrow" data-tr="ATLETİZM SPORCUSU" data-en="TRACK & FIELD ATHLETE">ATLETİZM SPORCUSU</div>
-<h1>MERT <span>LEVI.</span></h1>
-<p class="lead" data-tr="Disiplin, çalışma ve gelişim. Atletizm yolculuğuma hoş geldin." data-en="Discipline, hard work and progress. Welcome to my athletic journey.">Disiplin, çalışma ve gelişim. Atletizm yolculuğuma hoş geldin.</p>
-<a class="btn" href="#about" data-tr="BENİ TANI →" data-en="DISCOVER MORE →">BENİ TANI →</a>
-</div>
-<div class="hero-image"><span>↗</span></div>
-</div>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-media" aria-hidden="true">
+      <img src="assets/hero-track.jpg" alt="" width="1800" height="1200" fetchpriority="high" decoding="async">
+      <div class="hero-scrim"></div>
+    </div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Fenerbahçe Atletizm</p>
+        <h1>MERT<span class="accent">LEVI</span></h1>
+        <p class="role" data-i18n="hero.role">Atletizm sporcusu</p>
+        <p class="intro" data-i18n="hero.intro">Disiplinle ilerler. Performansla tanımlanır.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#about" data-i18n="hero.primary">Yolculuğumu Keşfet</a>
+          <a class="btn btn-ghost" href="#statistics" data-i18n="hero.secondary">İstatistiklerimi Gör</a>
+        </div>
+      </div>
+      <aside class="credential" data-i18n-aria="credential.label" aria-label="Kulüp ve branşlar">
+        <p class="credential-kicker" data-i18n="credential.kicker">Kulüp</p>
+        <p class="credential-name">Fenerbahçe</p>
+        <p class="credential-sub" data-i18n="credential.club">Fenerbahçe Atletizm</p>
+        <dl>
+          <div>
+            <dt data-i18n="credential.eventsLabel">Branş</dt>
+            <dd>100m · <span data-i18n="credential.lj">Uzun Atlama</span></dd>
+          </div>
+          <div>
+            <dt data-i18n="credential.nationLabel">Ülke</dt>
+            <dd>Türkiye</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+    <a class="scroll-cue" href="#about"><span data-i18n="hero.scroll">Kaydır</span></a>
+  </section>
 
-<section id="about">
-<div class="wrap">
-<div class="kicker">01 / ABOUT ME</div>
-<h2 data-tr="Ben kimim?" data-en="Who am I?">Ben kimim?</h2>
-<p class="about" data-tr="Ben Mert Levi. Atletizm sporcusuyum ve özellikle uzun atlama branşında kendimi geliştiriyorum. Hedefim her antrenmanda daha iyi olmak, yeni başarılara ulaşmak ve atletizmde kendi hikâyemi yazmak." data-en="I am Mert Levi, a track and field athlete focused on long jump. My goal is to improve with every training session, achieve new milestones and write my own story in athletics.">Ben Mert Levi. Atletizm sporcusuyum ve özellikle uzun atlama branşında kendimi geliştiriyorum. Hedefim her antrenmanda daha iyi olmak, yeni başarılara ulaşmak ve atletizmde kendi hikâyemi yazmak.</p>
-</div>
-</section>
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="about-layout">
+        <div class="about-copy reveal">
+          <p class="kicker"><span class="kicker-num">01</span> <span data-i18n="about.kicker">Hakkımda</span></p>
+          <h2 id="about-title" data-i18n="about.title">Disiplin, çalışma ve gelişim.</h2>
+          <p class="lede" data-i18n="about.lede">Ben Mert Levi. Fenerbahçe Atletizm'de yarışan bir Türk atletizm sporcusuyum. Ağırlık uzun atlamada; 100 metre, aynı çalışmanın hız tarafı. Hedefim her antrenmanda daha iyi olmak ve atletizmde kendi hikâyemi yazmak.</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar reveal">
+            <span class="pillar-index">01</span>
+            <h3 data-i18n="about.journeyTitle">Yolculuk</h3>
+            <p data-i18n="about.journey">Yolculuğum Fenerbahçe Atletizm'de ilerliyor. Uzun atlama merkezde, 100 metre ise aynı çalışmanın hız tarafı. Her antrenman, bir sonraki yarışa hazırlık.</p>
+          </article>
+          <article class="pillar reveal">
+            <span class="pillar-index">02</span>
+            <h3 data-i18n="about.ambitionTitle">Hedef</h3>
+            <p data-i18n="about.ambition">Hedefim her sezon kendi çizgimi ileri taşımak. Daha iyi bir çıkış, daha güçlü bir sıçrayış, daha tutarlı bir yarış.</p>
+          </article>
+          <article class="pillar reveal">
+            <span class="pillar-index">03</span>
+            <h3 data-i18n="about.disciplineTitle">Disiplin</h3>
+            <p data-i18n="about.discipline">Disiplin, çalışma ve gelişim. Antrenman günü ile yarış günü aynı dille konuşur.</p>
+          </article>
+          <article class="pillar reveal">
+            <span class="pillar-index">04</span>
+            <h3 data-i18n="about.dedicationTitle">Adanmışlık</h3>
+            <p data-i18n="about.dedication">Fenerbahçe formasını taşımak, tekrarın kalitesinden belli olur. İş, her seansta aynı ciddiyetle yapılır.</p>
+          </article>
+        </div>
+      </div>
+      <figure class="atmosphere reveal">
+        <img src="assets/track-lanes.jpg" width="960" height="640" loading="lazy" decoding="async" data-i18n-alt="about.figureAlt" alt="Boş bir atletizm pisti ve numaralı kulvarlar">
+        <figcaption data-i18n="about.figure">100m · Uzun Atlama</figcaption>
+      </figure>
+    </div>
+  </section>
 
-<section id="stats">
-<div class="wrap">
-<div class="kicker">02 / PERFORMANCE</div>
-<h2 data-tr="Performanslarım" data-en="My Records">Performanslarım</h2>
-<div class="cards">
-<div class="card"><strong>—</strong><p data-tr="UZUN ATLAMA" data-en="LONG JUMP">UZUN ATLAMA</p></div>
-<div class="card"><strong>—</strong><p>100 METRE</p></div>
-<div class="card"><strong>—</strong><p data-tr="BAŞARILAR" data-en="ACHIEVEMENTS">BAŞARILAR</p></div>
-</div>
-</div>
-</section>
+  <section class="section section-band" id="statistics" aria-labelledby="stats-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker-num">02</span> <span data-i18n="stats.kicker">İstatistikler</span></p>
+        <h2 id="stats-title" data-i18n="stats.title">Atletik istatistikler</h2>
+        <p class="section-intro" data-i18n="stats.intro">Kartlardaki dereceler kişisel dereceler tablosundan gelir. Henüz eklenmemiş bir derece çizgi olarak durur.</p>
+      </header>
+      <div id="stat-grid" class="stat-grid"></div>
+    </div>
+  </section>
 
-<section id="contact">
-<div class="wrap">
-<div class="kicker">03 / CONTACT</div>
-<h2 data-tr="Bağlantıda kalalım." data-en="Let's connect.">Bağlantıda kalalım.</h2>
-<a class="btn" href="https://github.com/mertlevi">GITHUB ↗</a>
-</div>
-</section>
+  <section class="section" id="bests" aria-labelledby="bests-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker-num">03</span> <span data-i18n="bests.kicker">Dereceler</span></p>
+        <h2 id="bests-title" data-i18n="bests.title">Kişisel dereceler</h2>
+        <p class="section-intro" data-i18n="bests.intro">Yarış derecesi, rüzgâr, tarih ve yarış adı eklendikçe bu tablo güncellenir.</p>
+      </header>
+      <div id="bests-board"></div>
+    </div>
+  </section>
+
+  <section class="section section-band" id="achievements" aria-labelledby="ach-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker-num">04</span> <span data-i18n="ach.kicker">Başarılar</span></p>
+        <h2 id="ach-title" data-i18n="ach.title">Kilometre taşları</h2>
+        <p class="section-intro" data-i18n="ach.intro">Yarışlar, madalyalar, rekorlar ve dönüm noktaları için bir zaman çizelgesi.</p>
+      </header>
+      <div id="achievement-list"></div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <header class="section-head reveal">
+        <p class="kicker"><span class="kicker-num">05</span> <span data-i18n="gallery.kicker">Galeri</span></p>
+        <h2 id="gallery-title" data-i18n="gallery.title">Pistten kareler</h2>
+        <p class="section-intro" data-i18n="gallery.intro">Antrenman, yarış ve atletik anlar. Kendi fotoğrafların eklendikçe bu ızgara dolacak.</p>
+      </header>
+      <div id="gallery-grid" class="gallery-grid"></div>
+    </div>
+  </section>
+
+  <section class="section section-band" id="contact" aria-labelledby="contact-title">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="kicker"><span class="kicker-num">06</span> <span data-i18n="contact.kicker">İletişim</span></p>
+        <h2 id="contact-title" data-i18n="contact.title">Bağlantıda kalalım.</h2>
+        <p class="section-intro" data-i18n="contact.intro">Antrenman, yarış ve kulüp için buradan ulaşabilirsin.</p>
+      </div>
+      <ul class="socials" id="social-list"></ul>
+    </div>
+  </section>
 </main>
 
-<footer class="wrap">© 2026 MERT LEVI · TRACK & FIELD</footer>
+<footer class="site-footer">
+  <div class="wrap footer-bar">
+    <p data-i18n="footer.rights">© 2026 Mert Levi · Fenerbahçe Atletizm</p>
+    <div class="footer-links">
+      <a href="https://www.pexels.com/photo/curved-red-running-track-in-outdoor-stadium-34985567/" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.photos">Pist fotoğrafları</span> · Pexels</a>
+      <a href="#top" data-i18n="footer.top">Başa dön</a>
+    </div>
+  </div>
+</footer>
 
-<script>
-let lang="tr";
-document.getElementById("language").onclick=function(){
-lang=lang==="tr"?"en":"tr";
-document.documentElement.lang=lang;
-document.querySelectorAll("[data-tr]").forEach(el=>{
-el.textContent=el.dataset[lang];
-});
-this.textContent=lang==="tr"?"EN":"TR";
-};
-</script>
+<dialog class="lightbox" id="lightbox">
+  <button class="lightbox-close" type="button" data-i18n="gallery.close">Kapat</button>
+  <img alt="">
+  <p class="lightbox-caption"></p>
+</dialog>
+
+<noscript>
+  <p class="wrap noscript">Dereceler, zaman çizelgesi ve galeri JavaScript ile yüklenir. Enable JavaScript to load marks, the timeline, and the gallery.</p>
+</noscript>
+
+<script src="js/site-data.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
-
