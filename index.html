@@ -3,153 +3,609 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mert Levi</title>
+  <title>Mert Levi — Track & Field Athlete</title>
+  <meta name="description" content="Mert Levi — Fenerbahçe Atletizm sporcusu kişisel web sitesi." />
+  <meta name="theme-color" content="#080c14" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --border: rgba(255, 255, 255, 0.1);
+      --bg: #080c14;
+      --bg-alt: #0d1424;
+      --card: #111a2e;
+      --border: rgba(212, 175, 55, 0.28);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f5f7fa;
+      --muted: #b0bccf;
+      --gold: #d4af37;
+      --gold-soft: #f0cf65;
+      --max-w: 1120px;
+      --radius: 14px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 12, 20, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      padding-bottom: 24px;
-      border-bottom: 1px solid var(--border);
-    }
-    .brand { font-weight: 700; font-size: 1.25rem; }
-    .lang-switch { display: flex; gap: 8px; }
-    button {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    button.active {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-    }
-    .hero { padding: 64px 0 40px; }
-    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
-    .hero p { color: var(--muted); max-width: 600px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      justify-content: space-between;
+      height: 70px;
       gap: 16px;
-      margin-top: 32px;
     }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .brand span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--gold-soft); }
+
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-alt);
+      flex-shrink: 0;
+    }
+    .lang-switch button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .lang-switch button.active {
+      background: var(--gold);
+      color: #080c14;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      padding: 96px 0 84px;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+      background: #080c14;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      opacity: 0.36;
+      filter: contrast(1.06) saturate(0.95);
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(8, 12, 20, 0.94) 0%, rgba(8, 12, 20, 0.72) 55%, rgba(8, 12, 20, 0.45) 100%),
+        linear-gradient(180deg, rgba(8, 12, 20, 0.35) 0%, #080c14 100%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-tag {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.2rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      color: var(--gold-soft);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--gold); color: #080c14; }
+    .btn-primary:hover { background: var(--gold-soft); }
+    .btn-outline { background: rgba(13, 20, 36, 0.72); color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold-soft); }
+
+    /* Sections */
+    section { padding: 80px 0; border-bottom: 1px solid var(--border-subtle); }
+    .section-head { margin-bottom: 36px; }
+    .section-kicker {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .section-title { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 800; }
+    .section-note { color: var(--muted); margin-top: 8px; max-width: 680px; font-size: 0.95rem; }
+
+    /* Cards & Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
-    .card h2 { font-size: 1.1rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-    footer {
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.9rem;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+    .card:hover { border-color: var(--border); transform: translateY(-2px); }
+    .card-label {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
-    a { color: var(--accent); text-decoration: none; }
+    .card-value { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
+    .card-meta { color: var(--muted); font-size: 0.88rem; }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid var(--border);
+      display: grid;
+      gap: 22px;
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: 26px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .timeline-year { color: var(--gold-soft); font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
+    .timeline-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
+    .timeline-desc { color: var(--muted); font-size: 0.94rem; }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .gallery-card {
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .gallery-card:hover { border-color: var(--border); transform: translateY(-2px); }
+    .gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 18%;
+      display: block;
+    }
+    .gallery-caption { padding: 14px 16px; }
+    .gallery-caption strong { display: block; color: var(--gold-soft); font-size: 0.95rem; }
+    .gallery-caption span { color: var(--muted); font-size: 0.85rem; }
+
+    /* Contact */
+    .contact-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
+    footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.88rem; }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hero { min-height: 68vh; padding: 72px 0 60px; }
+      section { padding: 60px 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">Mert Levi</div>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">MERT <span>LEVI</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about" data-i18n="navAbout"></a>
+        <a href="#stats" data-i18n="navStats"></a>
+        <a href="#pb" data-i18n="navPb"></a>
+        <a href="#achievements" data-i18n="navAchievements"></a>
+        <a href="#gallery" data-i18n="navGallery"></a>
+        <a href="#contact" data-i18n="navContact"></a>
+      </nav>
       <div class="lang-switch" role="group" aria-label="Language switcher">
         <button id="btn-tr" type="button" onclick="setLang('tr')">TR</button>
         <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
-        <h1 data-i18n="heroTitle"></h1>
-        <p data-i18n="heroDesc"></p>
-      </section>
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <img class="hero-bg" src="ben2.jpeg" alt="Mert Levi Fenerbahçe formasıyla uzun atlama yarışında" />
+      <div class="hero-overlay"></div>
+      <div class="container hero-content">
+        <span class="hero-tag" data-i18n="heroClub"></span>
+        <h1>MERT LEVI</h1>
+        <p class="hero-sub" data-i18n="heroSubtitle"></p>
+        <p class="hero-desc" data-i18n="heroDesc"></p>
+        <div class="hero-actions">
+          <a href="#about" class="btn btn-primary" data-i18n="ctaJourney"></a>
+          <a href="#stats" class="btn btn-outline" data-i18n="ctaStats"></a>
+        </div>
+      </div>
+    </section>
 
-      <section class="grid">
-        <article class="card">
-          <h2 data-i18n="aboutTitle"></h2>
-          <p data-i18n="aboutText"></p>
-        </article>
-        <article class="card">
-          <h2 data-i18n="workTitle"></h2>
-          <p data-i18n="workText"></p>
-        </article>
-        <article class="card">
-          <h2 data-i18n="contactTitle"></h2>
-          <p data-i18n="contactText"></p>
-        </article>
-      </section>
-    </main>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="aboutKicker"></p>
+          <h2 class="section-title" data-i18n="aboutTitle"></h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <p class="card-label" data-i18n="aboutCard1Label"></p>
+            <p class="card-meta" data-i18n="aboutCard1Text"></p>
+          </article>
+          <article class="card">
+            <p class="card-label" data-i18n="aboutCard2Label"></p>
+            <p class="card-meta" data-i18n="aboutCard2Text"></p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-    <footer>
+    <!-- STATS -->
+    <section id="stats">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="statsKicker"></p>
+          <h2 class="section-title" data-i18n="statsTitle"></h2>
+          <p class="section-note" data-i18n="statsNote"></p>
+        </div>
+        <div id="stats-grid" class="grid-4"></div>
+      </div>
+    </section>
+
+    <!-- PERSONAL BESTS -->
+    <section id="pb">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="pbKicker"></p>
+          <h2 class="section-title" data-i18n="pbTitle"></h2>
+          <p class="section-note" data-i18n="pbNote"></p>
+        </div>
+        <div id="pb-grid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section id="achievements">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="achKicker"></p>
+          <h2 class="section-title" data-i18n="achTitle"></h2>
+          <p class="section-note" data-i18n="achNote"></p>
+        </div>
+        <div id="timeline-list" class="timeline"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="galKicker"></p>
+          <h2 class="section-title" data-i18n="galTitle"></h2>
+          <p class="section-note" data-i18n="galNote"></p>
+        </div>
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker" data-i18n="contactKicker"></p>
+          <h2 class="section-title" data-i18n="contactTitle"></h2>
+          <p class="section-note" data-i18n="contactNote"></p>
+        </div>
+        <div class="contact-list">
+          <a href="mailto:ornek@alanadi.com" class="btn btn-primary" data-i18n="contactEmail"></a>
+          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+          <a href="https://github.com/mertlevi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
       <span data-i18n="footerCopy"></span>
-      <a href="mailto:ornek@alanadi.com">ornek@alanadi.com</a>
-    </footer>
-  </div>
+      <span data-i18n="footerClub"></span>
+    </div>
+  </footer>
 
   <script>
-    const translations = {
+    const SITE_DATA = {
       tr: {
-        title: "Mert Levi — Kişisel Web Sitesi",
-        heroTitle: "Merhaba, ben Mert Levi.",
-        heroDesc: "Projelerimi, çalışmalarımı ve iletişim bilgilerimi paylaştığım kişisel sayfam.",
-        aboutTitle: "Hakkımda",
-        aboutText: "Buraya kısa özgeçmişini veya odaklandığın alanları ekleyebilirsin.",
-        workTitle: "Projeler",
-        workText: "Öne çıkan işlerini, GitHub bağlantılarını veya portföy notlarını buraya yaz.",
+        pageTitle: "Mert Levi — Atletizm Sporcusu",
+        navAbout: "Hakkımda",
+        navStats: "İstatistikler",
+        navPb: "En İyiler",
+        navAchievements: "Başarılar",
+        navGallery: "Galeri",
+        navContact: "İletişim",
+        heroClub: "Fenerbahçe Atletizm",
+        heroSubtitle: "Atletizm Sporcusu",
+        heroDesc: "Disiplinle şekillenen, performansla tanımlanan bir yolculuk.",
+        ctaJourney: "Yolculuğumu Keşfet",
+        ctaStats: "İstatistikleri Gör",
+        aboutKicker: "Hakkımda",
+        aboutTitle: "Mert Levi",
+        aboutCard1Label: "Sporculuk Yolculuğu",
+        aboutCard1Text: "[Buraya Fenerbahçe Atletizm çatısı altındaki başlangıç hikâyeni, antrenman düzenini ve branşlarını ekleyebilirsin.]",
+        aboutCard2Label: "Hedefler ve Disiplin",
+        aboutCard2Text: "[Buraya sezon hedeflerini, uzun vadeli planlarını ve seni motive eden ilkeleri yazabilirsin.]",
+        statsKicker: "Özet",
+        statsTitle: "Atletizm İstatistikleri",
+        statsNote: "Aşağıdaki değerler yer tutucudur. Gerçek derecelerini SITE_DATA içinden güncelleyebilirsin.",
+        pbKicker: "Dereceler",
+        pbTitle: "Kişisel En İyiler (PB)",
+        pbNote: "Tarih, rüzgâr ve yarış yeri bilgilerini eklemek için ilgili alanları düzenle.",
+        achKicker: "Zaman Çizelgesi",
+        achTitle: "Başarılar ve Dönüm Noktaları",
+        achNote: "Katıldığın yarışmaları, madalyaları veya önemli gelişmeleri kronolojik olarak buraya ekle.",
+        galKicker: "Medya",
+        galTitle: "Galeri",
+        galNote: "Yarış, kupa ve seyahat fotoğrafları.",
+        contactKicker: "Bağlantı",
         contactTitle: "İletişim",
-        contactText: "E-posta, LinkedIn veya sosyal medya hesaplarını paylaşabilirsin.",
-        footerCopy: "© 2026 Mert Levi"
+        contactNote: "Sponsorluk, basın veya iş birliği için aşağıdaki bağlantılardan ulaşabilirsin.",
+        contactEmail: "E-posta Gönder",
+        footerCopy: "© 2026 Mert Levi",
+        footerClub: "mertlevi.github.io",
+        stats: [
+          { label: "100m Sprint", value: "—", meta: "Güncel sezon derecesi [Yer tutucu]" },
+          { label: "Uzun Atlama", value: "—", meta: "Güncel sezon derecesi [Yer tutucu]" },
+          { label: "Kişisel En İyiler", value: "—", meta: "Onaylı PB sayısı [Yer tutucu]" },
+          { label: "Mevcut Kulüp", value: "Fenerbahçe", meta: "Fenerbahçe Atletizm" }
+        ],
+        pbs: [
+          { label: "100m Sprint — PB", value: "— s", meta: "Tarih: [YYYY-AA-GG] · Yer: [Şehir] · Rüzgâr: [±0.0]" },
+          { label: "Uzun Atlama — PB", value: "— m", meta: "Tarih: [YYYY-AA-GG] · Yer: [Şehir] · Rüzgâr: [±0.0]" }
+        ],
+        timeline: [
+          { year: "2025", title: "Pist Derecesi ve Kupa", desc: "Türkiye Atletizm Federasyonu organizasyonundan kupa ve madalya karesi [Detay ekle]." },
+          { year: "[Yıl]", title: "Salon Uzun Atlama — #503", desc: "Fenerbahçe formasıyla salon yarışından kare [Detay ekle]." }
+        ],
+        gallery: [
+          { src: "ben2.jpeg", alt: "Salon uzun atlama yarışı #503", title: "Salon Uzun Atlama", note: "Fenerbahçe Atletizm — #503" },
+          { src: "ben4.jpg", alt: "Madalya ve kupa ile portre", title: "Madalya ve Kupa", note: "TAF organizasyonu" },
+          { src: "IMG-20250621-WA0000.jpg", alt: "Pistte kupa töreni", title: "Pist Töreni", note: "Takım ve kupa anı" },
+          { src: "ben6.jpg", alt: "Londra seyahati", title: "Londra", note: "Yurt dışı / seyahat" },
+          { src: "ben5.jpg", alt: "Sokak seyahati", title: "Seyahat", note: "Kadro / gezi anı" },
+          { src: "ben.jpeg", alt: "Portre", title: "Portre", note: "Etkinlik karesi" }
+        ]
       },
       en: {
-        title: "Mert Levi — Personal Website",
-        heroTitle: "Hi, I'm Mert Levi.",
-        heroDesc: "My personal site sharing projects, work, and contact details.",
-        aboutTitle: "About",
-        aboutText: "Add a short bio or the areas you focus on here.",
-        workTitle: "Projects",
-        workText: "List your featured work, GitHub links, or portfolio notes here.",
+        pageTitle: "Mert Levi — Track & Field Athlete",
+        navAbout: "About",
+        navStats: "Statistics",
+        navPb: "Personal Bests",
+        navAchievements: "Achievements",
+        navGallery: "Gallery",
+        navContact: "Contact",
+        heroClub: "Fenerbahçe Athletics Club",
+        heroSubtitle: "Track & Field Athlete",
+        heroDesc: "Driven by discipline. Defined by performance.",
+        ctaJourney: "Explore My Journey",
+        ctaStats: "View My Statistics",
+        aboutKicker: "About Me",
+        aboutTitle: "Mert Levi",
+        aboutCard1Label: "Athletic Journey",
+        aboutCard1Text: "[Add your story with Fenerbahçe Athletics Club, training background, and core disciplines here.]",
+        aboutCard2Label: "Ambitions & Discipline",
+        aboutCard2Text: "[Share your season goals, long-term targets, and daily commitment here.]",
+        statsKicker: "Overview",
+        statsTitle: "Athletic Statistics",
+        statsNote: "Values below are placeholders. Update your real marks directly inside SITE_DATA.",
+        pbKicker: "Marks",
+        pbTitle: "Personal Bests (PB)",
+        pbNote: "Fill in date, wind, and venue details as you record verified results.",
+        achKicker: "Timeline",
+        achTitle: "Achievements & Milestones",
+        achNote: "Add competitions, medals, records, or key milestones chronologically.",
+        galKicker: "Media",
+        galTitle: "Gallery",
+        galNote: "Competition, trophy, and travel photos.",
+        contactKicker: "Connect",
         contactTitle: "Contact",
-        contactText: "Share your email, LinkedIn, or social profiles.",
-        footerCopy: "© 2026 Mert Levi"
+        contactNote: "Reach out for collaborations, press, or inquiries using the links below.",
+        contactEmail: "Send Email",
+        footerCopy: "© 2026 Mert Levi",
+        footerClub: "mertlevi.github.io",
+        stats: [
+          { label: "100m Sprint", value: "—", meta: "Current season mark [Placeholder]" },
+          { label: "Long Jump", value: "—", meta: "Current season mark [Placeholder]" },
+          { label: "Personal Bests", value: "—", meta: "Verified PB entries [Placeholder]" },
+          { label: "Current Club", value: "Fenerbahçe", meta: "Fenerbahçe Athletics Club" }
+        ],
+        pbs: [
+          { label: "100m Sprint — PB", value: "— s", meta: "Date: [YYYY-MM-DD] · Venue: [City] · Wind: [±0.0]" },
+          { label: "Long Jump — PB", value: "— m", meta: "Date: [YYYY-MM-DD] · Venue: [City] · Wind: [±0.0]" }
+        ],
+        timeline: [
+          { year: "2025", title: "Track Result & Trophy", desc: "Medal and trophy moment from a Turkish Athletics Federation event [Add details]." },
+          { year: "[Year]", title: "Indoor Long Jump — #503", desc: "Competing in Fenerbahçe singlet [Add details]." }
+        ],
+        gallery: [
+          { src: "ben2.jpeg", alt: "Indoor long jump #503", title: "Indoor Long Jump", note: "Fenerbahçe Athletics — #503" },
+          { src: "ben4.jpg", alt: "Portrait with medal and trophy", title: "Medal & Trophy", note: "TAF event" },
+          { src: "IMG-20250621-WA0000.jpg", alt: "Track trophy moment", title: "Track Ceremony", note: "Team & trophy" },
+          { src: "ben6.jpg", alt: "London trip", title: "London", note: "Travel" },
+          { src: "ben5.jpg", alt: "Street trip", title: "Travel", note: "Off-track moment" },
+          { src: "ben.jpeg", alt: "Portrait", title: "Portrait", note: "Event shot" }
+        ]
       }
     };
 
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
     function setLang(lang) {
-      const dict = translations[lang] || translations.tr;
+      const d = SITE_DATA[lang] || SITE_DATA.tr;
       document.documentElement.lang = lang;
-      document.title = dict.title;
+      document.title = d.pageTitle;
 
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
+        if (d[key]) el.textContent = d[key];
       });
+
+      document.getElementById("stats-grid").innerHTML = d.stats
+        .map((s) => `
+          <article class="card">
+            <p class="card-label">${escapeHtml(s.label)}</p>
+            <p class="card-value">${escapeHtml(s.value)}</p>
+            <p class="card-meta">${escapeHtml(s.meta)}</p>
+          </article>
+        `).join("");
+
+      document.getElementById("pb-grid").innerHTML = d.pbs
+        .map((p) => `
+          <article class="card">
+            <p class="card-label">${escapeHtml(p.label)}</p>
+            <p class="card-value">${escapeHtml(p.value)}</p>
+            <p class="card-meta">${escapeHtml(p.meta)}</p>
+          </article>
+        `).join("");
+
+      document.getElementById("timeline-list").innerHTML = d.timeline
+        .map((t) => `
+          <article class="timeline-item">
+            <p class="timeline-year">${escapeHtml(t.year)}</p>
+            <h3 class="timeline-title">${escapeHtml(t.title)}</h3>
+            <p class="timeline-desc">${escapeHtml(t.desc)}</p>
+          </article>
+        `).join("");
+
+      document.getElementById("gallery-grid").innerHTML = d.gallery
+        .map((g) => `
+          <figure class="gallery-card">
+            <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.alt)}" loading="lazy" />
+            <figcaption class="gallery-caption">
+              <strong>${escapeHtml(g.title)}</strong>
+              <span>${escapeHtml(g.note)}</span>
+            </figcaption>
+          </figure>
+        `).join("");
 
       document.getElementById("btn-tr").classList.toggle("active", lang === "tr");
       document.getElementById("btn-en").classList.toggle("active", lang === "en");
@@ -157,11 +613,11 @@
       try { localStorage.setItem("lang", lang); } catch (_) {}
     }
 
-    const saved = (() => {
+    const savedLang = (() => {
       try { return localStorage.getItem("lang"); } catch (_) { return null; }
     })();
-    const browserLang = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "tr";
-    setLang(saved || browserLang);
+    const defaultLang = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "tr";
+    setLang(savedLang || defaultLang);
   </script>
 </body>
 </html>
