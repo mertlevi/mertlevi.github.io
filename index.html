@@ -1,623 +1,1100 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mert Levi — Track & Field Athlete</title>
-  <meta name="description" content="Mert Levi — Fenerbahçe Atletizm sporcusu kişisel web sitesi." />
-  <meta name="theme-color" content="#080c14" />
+  <title>Mert Levi | Track &amp; Field Athlete — Fenerbahçe Athletics Club</title>
+  <meta name="description" content="Official personal athlete portfolio of Mert Levi, Turkish track and field athlete representing Fenerbahçe Athletics Club. Driven by discipline. Defined by performance." />
+  <meta name="keywords" content="Mert Levi, Track and Field, Atletizm, Fenerbahçe Athletics Club, Fenerbahçe Atletizm, 100m Sprint, Long Jump, Turkish Athlete" />
+  <meta name="author" content="Mert Levi" />
+  <link rel="canonical" href="https://mertlevi.github.io" />
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://mertlevi.github.io" />
+  <meta property="og:title" content="Mert Levi | Track &amp; Field Athlete" />
+  <meta property="og:description" content="Turkish track and field athlete competing for Fenerbahçe Athletics Club. Driven by discipline. Defined by performance." />
+  <meta property="og:theme-color" content="#06080d" />
+
+  <!-- Google Fonts: Oswald (Bold Athletic Display) & Inter (Crisp Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#06080d',
+            navy: {
+              900: '#0b1120',
+              800: '#0f172a',
+              700: '#162238',
+            },
+            gold: {
+              400: '#e5c158',
+              500: '#d4af37',
+              600: '#b5952f',
+            },
+            electric: {
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+            },
+          },
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Minimal Custom Styles for Premium Effects & Animations -->
   <style>
-    :root {
-      --bg: #080c14;
-      --bg-alt: #0d1424;
-      --card: #111a2e;
-      --border: rgba(212, 175, 55, 0.28);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --text: #f5f7fa;
-      --muted: #b0bccf;
-      --gold: #d4af37;
-      --gold-soft: #f0cf65;
-      --max-w: 1120px;
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { animation: none !important; transition: none !important; }
-    }
-
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      background-color: #06080d;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: 100%;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(8, 12, 20, 0.88);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 70px;
-      gap: 16px;
-    }
-
-    .brand {
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      font-size: 0.95rem;
-      white-space: nowrap;
-    }
-    .brand span { color: var(--gold); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .nav-links a:hover { color: var(--gold-soft); }
-
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      background: var(--bg-alt);
-      flex-shrink: 0;
-    }
-    .lang-switch button {
-      background: transparent;
-      border: 0;
-      color: var(--muted);
-      padding: 6px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-    .lang-switch button.active {
-      background: var(--gold);
-      color: #080c14;
-    }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      padding: 96px 0 84px;
-      border-bottom: 1px solid var(--border-subtle);
-      overflow: hidden;
-      background: #080c14;
-    }
-
+    /* Subtle Hero Track Lane Background Pattern */
     .hero-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 50% 22%;
-      opacity: 0.36;
-      filter: contrast(1.06) saturate(0.95);
-      pointer-events: none;
+      background-color: #06080d;
+      background-image:
+        radial-gradient(ellipse 80% 60% at 50% 25%, rgba(14, 165, 233, 0.16), transparent 65%),
+        radial-gradient(ellipse 60% 45% at 80% 75%, rgba(212, 175, 55, 0.12), transparent 60%),
+        linear-gradient(180deg, rgba(6, 8, 13, 0.65) 0%, rgba(11, 17, 32, 0.85) 60%, #06080d 100%),
+        url('https://images.unsplash.com/photo-1532444458054-01a7dd3e9fca?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
 
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(90deg, rgba(8, 12, 20, 0.94) 0%, rgba(8, 12, 20, 0.72) 55%, rgba(8, 12, 20, 0.45) 100%),
-        linear-gradient(180deg, rgba(8, 12, 20, 0.35) 0%, #080c14 100%);
-      pointer-events: none;
+    /* Premium Glass Card */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(11, 17, 32, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
-    .hero-content { position: relative; z-index: 2; }
-
-    .hero-tag {
-      display: inline-block;
-      color: var(--gold);
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      margin-bottom: 16px;
+    .glass-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 18px 40px -15px rgba(14, 165, 233, 0.18), 0 0 0 1px rgba(212, 175, 55, 0.15);
     }
 
-    .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5.2rem);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: 0.04em;
-      margin-bottom: 14px;
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .hero-sub {
-      font-size: clamp(1rem, 2.2vw, 1.35rem);
-      color: var(--gold-soft);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      font-weight: 600;
-      margin-bottom: 18px;
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .hero-desc {
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 1.08rem;
-      margin-bottom: 32px;
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06080d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4af37;
     }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 24px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      letter-spacing: 0.03em;
-      border: 1px solid transparent;
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--gold); color: #080c14; }
-    .btn-primary:hover { background: var(--gold-soft); }
-    .btn-outline { background: rgba(13, 20, 36, 0.72); color: var(--text); border-color: var(--border); }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold-soft); }
-
-    /* Sections */
-    section { padding: 80px 0; border-bottom: 1px solid var(--border-subtle); }
-    .section-head { margin-bottom: 36px; }
-    .section-kicker {
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .section-title { font-size: clamp(1.7rem, 3.2vw, 2.3rem); font-weight: 800; }
-    .section-note { color: var(--muted); margin-top: 8px; max-width: 680px; font-size: 0.95rem; }
-
-    /* Cards & Grids */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 24px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .card:hover { border-color: var(--border); transform: translateY(-2px); }
-    .card-label {
-      color: var(--gold);
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-    .card-value { font-size: 1.9rem; font-weight: 800; font-variant-numeric: tabular-nums; margin-bottom: 6px; }
-    .card-meta { color: var(--muted); font-size: 0.88rem; }
-
-    /* Timeline */
-    .timeline {
-      position: relative;
-      padding-left: 24px;
-      border-left: 2px solid var(--border);
-      display: grid;
-      gap: 22px;
-    }
-    .timeline-item {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 20px 24px;
-    }
-    .timeline-item::before {
-      content: "";
-      position: absolute;
-      left: -31px;
-      top: 26px;
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 4px var(--bg);
-    }
-    .timeline-year { color: var(--gold-soft); font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
-    .timeline-title { font-size: 1.08rem; font-weight: 700; margin-bottom: 4px; }
-    .timeline-desc { color: var(--muted); font-size: 0.94rem; }
-
-    /* Gallery */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-    }
-    .gallery-card {
-      background: var(--card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-    .gallery-card:hover { border-color: var(--border); transform: translateY(-2px); }
-    .gallery-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      object-position: 50% 18%;
-      display: block;
-    }
-    .gallery-caption { padding: 14px 16px; }
-    .gallery-caption strong { display: block; color: var(--gold-soft); font-size: 0.95rem; }
-    .gallery-caption span { color: var(--muted); font-size: 0.85rem; }
-
-    /* Contact */
-    .contact-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-
-    footer { padding: 28px 0 40px; color: var(--muted); font-size: 0.88rem; }
-    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-
-    @media (max-width: 780px) {
-      .nav-links { display: none; }
-      .hero { min-height: 68vh; padding: 72px 0 60px; }
-      section { padding: 60px 0; }
+    /* Mobile safe background attachment */
+    @media (max-width: 768px) {
+      .hero-bg {
+        background-attachment: scroll;
+      }
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-      <a href="#top" class="brand">MERT <span>LEVI</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about" data-i18n="navAbout"></a>
-        <a href="#stats" data-i18n="navStats"></a>
-        <a href="#pb" data-i18n="navPb"></a>
-        <a href="#achievements" data-i18n="navAchievements"></a>
-        <a href="#gallery" data-i18n="navGallery"></a>
-        <a href="#contact" data-i18n="navContact"></a>
-      </nav>
-      <div class="lang-switch" role="group" aria-label="Language switcher">
-        <button id="btn-tr" type="button" onclick="setLang('tr')">TR</button>
-        <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+<body class="antialiased selection:bg-gold-500/30 selection:text-gold-400">
+
+  <!-- =========================================================
+       NAVIGATION BAR (Sticky + Responsive + EN/TR Switcher)
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 bg-obsidian/70 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-gold-500 to-electric-500 p-[1px]">
+            <div class="w-full h-full rounded-[7px] bg-obsidian flex items-center justify-center font-display font-bold text-sm tracking-wider text-gold-400 group-hover:text-white transition-colors">
+              ML
+            </div>
+          </div>
+          <span class="font-display text-lg sm:text-xl font-bold tracking-widest text-white uppercase">
+            Mert <span class="text-gold-400">Levi</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-xs font-medium tracking-widest uppercase text-slate-300">
+          <a href="#about" class="hover:text-gold-400 transition-colors" data-i18n="nav.about">About</a>
+          <a href="#stats" class="hover:text-gold-400 transition-colors" data-i18n="nav.stats">Statistics</a>
+          <a href="#pbs" class="hover:text-gold-400 transition-colors" data-i18n="nav.pbs">Personal Bests</a>
+          <a href="#achievements" class="hover:text-gold-400 transition-colors" data-i18n="nav.achievements">Achievements</a>
+          <a href="#gallery" class="hover:text-gold-400 transition-colors" data-i18n="nav.gallery">Gallery</a>
+          <a href="#contact" class="hover:text-gold-400 transition-colors" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <!-- EN / TR Switcher -->
+          <div class="flex items-center rounded-full bg-navy-900 border border-white/10 p-0.5 text-xs font-semibold">
+            <button id="lang-en" type="button" class="px-3 py-1 rounded-full transition-all bg-gold-500 text-obsidian" aria-label="Switch to English">
+              EN
+            </button>
+            <button id="lang-tr" type="button" class="px-3 py-1 rounded-full transition-all text-slate-300 hover:text-white" aria-label="Türkçe'ye geç">
+              TR
+            </button>
+          </div>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/5 transition-colors" aria-label="Open menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
       </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900/98 backdrop-blur-xl border-b border-white/10">
+      <nav class="px-6 py-5 flex flex-col gap-4 text-sm font-medium tracking-widest uppercase text-slate-200">
+        <a href="#about" class="mobile-link hover:text-gold-400 py-1" data-i18n="nav.about">About</a>
+        <a href="#stats" class="mobile-link hover:text-gold-400 py-1" data-i18n="nav.stats">Statistics</a>
+        <a href="#pbs" class="mobile-link hover:text-gold-400 py-1" data-i18n="nav.pbs">Personal Bests</a>
+        <a href="#achievements" class="mobile-link hover:text-gold-400 py-1" data-i18n="nav.achievements">Achievements</a>
+        <a href="#gallery" class="mobile-link hover:text-gold-400 py-1" data-i18n="nav.gallery">Gallery</a>
+        <a href="#contact" class="mobile-link hover:text-gold-400 py-1" data-i18n="nav.contact">Contact</a>
+      </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <img class="hero-bg" src="ben2.jpeg" alt="Mert Levi Fenerbahçe formasıyla uzun atlama yarışında" />
-      <div class="hero-overlay"></div>
-      <div class="container hero-content">
-        <span class="hero-tag" data-i18n="heroClub"></span>
-        <h1>MERT LEVI</h1>
-        <p class="hero-sub" data-i18n="heroSubtitle"></p>
-        <p class="hero-desc" data-i18n="heroDesc"></p>
-        <div class="hero-actions">
-          <a href="#about" class="btn btn-primary" data-i18n="ctaJourney"></a>
-          <a href="#stats" class="btn btn-outline" data-i18n="ctaStats"></a>
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <section id="hero" class="hero-bg relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-20">
+      <!-- Subtle decorative accent lines -->
+      <div class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -right-24 top-1/3 w-96 h-96 rounded-full bg-electric-500/10 blur-3xl"></div>
+        <div class="absolute -left-24 bottom-1/4 w-96 h-96 rounded-full bg-gold-500/10 blur-3xl"></div>
+      </div>
+
+      <div class="relative z-10 max-w-5xl mx-auto text-center">
+        <!-- Club Badge -->
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navy-900/80 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-medium tracking-widest uppercase mb-6 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-electric-400 animate-pulse"></span>
+          <span data-i18n="hero.club">Fenerbahçe Athletics Club</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="font-display text-6xl sm:text-8xl md:text-9xl font-bold uppercase tracking-tight leading-none text-white drop-shadow-2xl">
+          MERT <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-yellow-200 to-gold-500">LEVI</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-4 font-display text-lg sm:text-2xl md:text-3xl tracking-[0.28em] uppercase text-electric-400 font-medium" data-i18n="hero.subtitle">
+          TRACK &amp; FIELD ATHLETE
+        </p>
+
+        <!-- Tagline -->
+        <p class="mt-5 max-w-2xl mx-auto text-base sm:text-lg text-slate-300 font-light tracking-wide" data-i18n="hero.tagline">
+          Driven by discipline. Defined by performance.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#about" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian font-semibold text-sm uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-gold-500/20">
+            <span data-i18n="hero.ctaJourney">Explore My Journey</span>
+          </a>
+          <a href="#stats" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-navy-900/70 border border-electric-400/50 text-white font-semibold text-sm uppercase tracking-widest hover:bg-electric-500/15 hover:border-electric-400 transition-all backdrop-blur-sm">
+            <span data-i18n="hero.ctaStats">View My Statistics</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <a href="#about" aria-label="Scroll down" class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-slate-400 hover:text-gold-400 transition-colors">
+        <span class="text-[10px] uppercase tracking-[0.3em]" data-i18n="hero.scroll">Scroll</span>
+        <div class="w-5 h-8 rounded-full border border-slate-500 flex justify-center p-1">
+          <div class="w-1 h-2 bg-gold-400 rounded-full animate-bounce"></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         ABOUT ME SECTION
+         ========================================================= -->
+    <section id="about" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 relative bg-obsidian">
+      <div class="max-w-7xl mx-auto">
+        <!-- Section Header -->
+        <div class="reveal mb-14">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-electric-400 mb-2" data-i18n="about.kicker">01 / Profile</p>
+          <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold uppercase tracking-tight text-white" data-i18n="about.title">
+            About <span class="text-gold-400">Me</span>
+          </h2>
+          <div class="mt-4 w-20 h-1 bg-gradient-to-r from-gold-500 to-electric-500 rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Athlete Portrait Frame -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative group rounded-2xl p-[2px] bg-gradient-to-br from-gold-500/60 via-white/10 to-electric-500/60">
+              <div class="relative overflow-hidden rounded-2xl bg-navy-900 aspect-[4/5]">
+                <img
+                  id="athlete-portrait"
+                  src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80"
+                  alt="Mert Levi — Track and Field Athlete Portrait"
+                  onerror="this.src='https://placehold.co/800x1000/0b1120/d4af37?text=MERT+LEVI+PHOTO'"
+                  class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105 opacity-90"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+                  <div>
+                    <p class="font-display text-2xl font-bold text-white uppercase tracking-wide">Mert Levi</p>
+                    <p class="text-xs uppercase tracking-widest text-gold-400" data-i18n="about.badgeRole">Fenerbahçe Athletics Club</p>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-obsidian/80 border border-white/15 text-[11px] font-medium text-slate-300" data-i18n="about.photoNote">
+                    Photo Placeholder
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Narrative Blocks -->
+          <div class="lg:col-span-7 space-y-6 reveal">
+            <p class="text-lg sm:text-xl text-slate-200 leading-relaxed font-light" data-i18n="about.lead">
+              I am Mert Levi, a Turkish track and field athlete proudly representing Fenerbahçe Athletics Club. My focus is built on relentless preparation, technical precision, and competing with purpose on the track and in the field.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+              <!-- Journey -->
+              <div class="glass-card rounded-2xl p-6">
+                <div class="w-10 h-10 rounded-xl bg-electric-500/15 text-electric-400 flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-xl uppercase tracking-wide text-white mb-2" data-i18n="about.journeyTitle">Athletic Journey</h3>
+                <p class="text-sm text-slate-400 leading-relaxed" data-i18n="about.journeyText">
+                  [Editable Placeholder: Share how you started in track and field, your progression through youth and senior categories, and your path to Fenerbahçe Athletics Club.]
+                </p>
+              </div>
+
+              <!-- Ambitions -->
+              <div class="glass-card rounded-2xl p-6">
+                <div class="w-10 h-10 rounded-xl bg-gold-500/15 text-gold-400 flex items-center justify-center mb-4">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                </div>
+                <h3 class="font-display text-xl uppercase tracking-wide text-white mb-2" data-i18n="about.ambitionsTitle">Ambitions</h3>
+                <p class="text-sm text-slate-400 leading-relaxed" data-i18n="about.ambitionsText">
+                  [Editable Placeholder: Outline your upcoming season targets, national championship goals, and international competition ambitions.]
+                </p>
+              </div>
+            </div>
+
+            <!-- Discipline & Dedication -->
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-br from-gold-500/20 to-electric-500/20 text-gold-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-display text-xl uppercase tracking-wide text-white mb-2" data-i18n="about.disciplineTitle">Discipline &amp; Dedication</h3>
+                  <p class="text-sm text-slate-400 leading-relaxed" data-i18n="about.disciplineText">
+                    Every fraction of a second and every centimeter is earned long before competition day. From explosive sprint mechanics to strength, recovery, and mental resilience, consistency defines the standard.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker" data-i18n="aboutKicker"></p>
-          <h2 class="section-title" data-i18n="aboutTitle"></h2>
+    <!-- =========================================================
+         ATHLETIC STATISTICS SECTION
+         ========================================================= -->
+    <section id="stats" class="py-24 px-4 sm:px-6 lg:px-8 bg-navy-900/50 border-y border-white/5">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.3em] text-electric-400 mb-2" data-i18n="stats.kicker">02 / Metrics</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white" data-i18n="stats.title">
+              Athletic <span class="text-gold-400">Statistics</span>
+            </h2>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm" data-i18n="stats.note">
+            All figures are editable placeholders ready to be updated inside <code class="text-electric-400">ATHLETE_CONFIG</code>.
+          </p>
         </div>
-        <div class="grid-2">
-          <article class="card">
-            <p class="card-label" data-i18n="aboutCard1Label"></p>
-            <p class="card-meta" data-i18n="aboutCard1Text"></p>
-          </article>
-          <article class="card">
-            <p class="card-label" data-i18n="aboutCard2Label"></p>
-            <p class="card-meta" data-i18n="aboutCard2Text"></p>
-          </article>
+
+        <!-- Dynamic Stat Cards Container -->
+        <div id="stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <!-- Populated by JavaScript from ATHLETE_CONFIG -->
         </div>
       </div>
     </section>
 
-    <!-- STATS -->
-    <section id="stats">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker" data-i18n="statsKicker"></p>
-          <h2 class="section-title" data-i18n="statsTitle"></h2>
-          <p class="section-note" data-i18n="statsNote"></p>
+    <!-- =========================================================
+         PERSONAL BESTS SECTION
+         ========================================================= -->
+    <section id="pbs" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-obsidian">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-electric-400 mb-2" data-i18n="pbs.kicker">03 / Benchmarks</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white" data-i18n="pbs.title">
+            Personal <span class="text-gold-400">Bests</span>
+          </h2>
+          <div class="mt-4 w-20 h-1 bg-gradient-to-r from-electric-500 to-gold-500 rounded-full"></div>
         </div>
-        <div id="stats-grid" class="grid-4"></div>
+
+        <!-- Dynamic Personal Bests Cards -->
+        <div id="pbs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <!-- Populated by JavaScript -->
+        </div>
       </div>
     </section>
 
-    <!-- PERSONAL BESTS -->
-    <section id="pb">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker" data-i18n="pbKicker"></p>
-          <h2 class="section-title" data-i18n="pbTitle"></h2>
-          <p class="section-note" data-i18n="pbNote"></p>
+    <!-- =========================================================
+         ACHIEVEMENTS TIMELINE SECTION
+         ========================================================= -->
+    <section id="achievements" class="py-24 px-4 sm:px-6 lg:px-8 bg-navy-900/40 border-y border-white/5">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center mb-16">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-electric-400 mb-2" data-i18n="achievements.kicker">04 / Milestones</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white" data-i18n="achievements.title">
+            Achievements <span class="text-gold-400">Timeline</span>
+          </h2>
+          <p class="mt-3 text-sm text-slate-400 max-w-xl mx-auto" data-i18n="achievements.subtitle">
+            Competitions, medals, records, and defining milestones. Replace placeholders below with your verified results.
+          </p>
         </div>
-        <div id="pb-grid" class="grid-2"></div>
+
+        <!-- Vertical Timeline Container -->
+        <div class="relative">
+          <!-- Center/Left Line -->
+          <div class="absolute left-4 sm:left-1/2 sm:-translate-x-px top-0 bottom-0 w-[2px] bg-gradient-to-b from-gold-500 via-electric-500/50 to-transparent"></div>
+
+          <div id="timeline-container" class="space-y-10">
+            <!-- Populated by JavaScript -->
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ACHIEVEMENTS -->
-    <section id="achievements">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker" data-i18n="achKicker"></p>
-          <h2 class="section-title" data-i18n="achTitle"></h2>
-          <p class="section-note" data-i18n="achNote"></p>
+    <!-- =========================================================
+         GALLERY SECTION (Filter Tabs + Lightbox)
+         ========================================================= -->
+    <section id="gallery" class="py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-obsidian">
+      <div class="max-w-7xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.3em] text-electric-400 mb-2" data-i18n="gallery.kicker">05 / Visuals</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white" data-i18n="gallery.title">
+              Athlete <span class="text-gold-400">Gallery</span>
+            </h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div id="gallery-filters" class="flex flex-wrap gap-2">
+            <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-widest transition-all bg-gold-500 text-obsidian" data-i18n="gallery.all">All</button>
+            <button data-filter="training" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-widest transition-all bg-navy-900 text-slate-300 border border-white/10 hover:border-gold-400/50" data-i18n="gallery.training">Training</button>
+            <button data-filter="competitions" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-widest transition-all bg-navy-900 text-slate-300 border border-white/10 hover:border-gold-400/50" data-i18n="gallery.competitions">Competitions</button>
+            <button data-filter="moments" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-widest transition-all bg-navy-900 text-slate-300 border border-white/10 hover:border-gold-400/50" data-i18n="gallery.moments">Moments</button>
+          </div>
         </div>
-        <div id="timeline-list" class="timeline"></div>
+
+        <!-- Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+          <!-- Populated by JavaScript -->
+        </div>
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section id="gallery">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker" data-i18n="galKicker"></p>
-          <h2 class="section-title" data-i18n="galTitle"></h2>
-          <p class="section-note" data-i18n="galNote"></p>
+    <!-- =========================================================
+         CONTACT SECTION
+         ========================================================= -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 bg-navy-900/60 border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center mb-14">
+          <p class="text-xs font-semibold uppercase tracking-[0.3em] text-electric-400 mb-2" data-i18n="contact.kicker">06 / Connect</p>
+          <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-white" data-i18n="contact.title">
+            Get In <span class="text-gold-400">Touch</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-400 max-w-xl mx-auto" data-i18n="contact.subtitle">
+            For sponsorships, media inquiries, or athletic collaborations, reach out via email or social channels.
+          </p>
         </div>
-        <div id="gallery-grid" class="gallery-grid"></div>
-      </div>
-    </section>
 
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-kicker" data-i18n="contactKicker"></p>
-          <h2 class="section-title" data-i18n="contactTitle"></h2>
-          <p class="section-note" data-i18n="contactNote"></p>
-        </div>
-        <div class="contact-list">
-          <a href="mailto:ornek@alanadi.com" class="btn btn-primary" data-i18n="contactEmail"></a>
-          <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Instagram</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
-          <a href="https://github.com/mertlevi" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 reveal">
+          <!-- Contact Info & Social Links -->
+          <div class="lg:col-span-2 space-y-6">
+            <div class="glass-card rounded-2xl p-6">
+              <p class="text-xs uppercase tracking-widest text-slate-400 mb-1" data-i18n="contact.emailLabel">Direct Email</p>
+              <a id="contact-email-link" href="mailto:contact@mertlevi.github.io" class="text-lg font-medium text-gold-400 hover:text-gold-300 transition-colors break-all">
+                contact@mertlevi.github.io
+              </a>
+              <p class="text-xs text-slate-500 mt-2" data-i18n="contact.clubLabel">Fenerbahçe Athletics Club • Istanbul, Türkiye</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6">
+              <p class="text-xs uppercase tracking-widest text-slate-400 mb-4" data-i18n="contact.socialLabel">Social Profiles</p>
+              <div id="social-links" class="grid grid-cols-2 gap-3">
+                <!-- Populated by JavaScript -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="lg:col-span-3">
+            <form id="contact-form" class="glass-card rounded-2xl p-6 sm:p-8 space-y-5" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="form-name" class="block text-xs uppercase tracking-widest text-slate-400 mb-2" data-i18n="contact.name">Full Name</label>
+                  <input id="form-name" type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm" />
+                </div>
+                <div>
+                  <label for="form-email" class="block text-xs uppercase tracking-widest text-slate-400 mb-2" data-i18n="contact.email">Email Address</label>
+                  <input id="form-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm" />
+                </div>
+              </div>
+              <div>
+                <label for="form-subject" class="block text-xs uppercase tracking-widest text-slate-400 mb-2" data-i18n="contact.subject">Subject</label>
+                <input id="form-subject" type="text" placeholder="Sponsorship / Media / Inquiry" class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm" />
+              </div>
+              <div>
+                <label for="form-message" class="block text-xs uppercase tracking-widest text-slate-400 mb-2" data-i18n="contact.message">Message</label>
+                <textarea id="form-message" rows="4" required placeholder="Write your message here..." class="w-full px-4 py-3 rounded-xl bg-obsidian/80 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-gold-400 transition-colors text-sm resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian font-semibold text-sm uppercase tracking-widest hover:brightness-110 transition-all shadow-lg shadow-gold-500/20">
+                <span data-i18n="contact.send">Send Message</span>
+              </button>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container footer-inner">
-      <span data-i18n="footerCopy"></span>
-      <span data-i18n="footerClub"></span>
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="bg-obsidian border-t border-white/5 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+        <span class="font-display text-base tracking-widest text-white uppercase">Mert <span class="text-gold-400">Levi</span></span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span data-i18n="footer.copy">&copy; 2026 Mert Levi. All rights reserved.</span>
+        <span class="hidden sm:inline text-slate-600">|</span>
+        <span data-i18n="footer.club">Fenerbahçe Athletics Club</span>
+      </div>
+      <a href="#hero" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-navy-900 border border-white/10 hover:border-gold-400/50 text-slate-300 hover:text-gold-400 transition-colors uppercase tracking-widest">
+        <span data-i18n="footer.top">Back to Top</span>
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+        </svg>
+      </a>
     </div>
   </footer>
 
+  <!-- =========================================================
+       LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-obsidian/95 backdrop-blur-md p-4">
+    <button id="lightbox-close" type="button" class="absolute top-6 right-6 p-2 rounded-full bg-navy-900 border border-white/10 text-white hover:text-gold-400 transition-colors" aria-label="Close lightbox">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] mx-auto rounded-2xl border border-white/10 shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="mt-4 text-sm text-slate-300 tracking-wide"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[70] hidden max-w-sm px-5 py-3.5 rounded-xl bg-navy-900 border border-gold-500/40 text-white shadow-2xl text-sm flex items-center gap-3">
+    <span class="w-2 h-2 rounded-full bg-gold-400 shrink-0"></span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- =========================================================
+       EDITABLE ATHLETE CONFIGURATION & APPLICATION SCRIPT
+       ========================================================= -->
   <script>
-    const SITE_DATA = {
-      tr: {
-        pageTitle: "Mert Levi — Atletizm Sporcusu",
-        navAbout: "Hakkımda",
-        navStats: "İstatistikler",
-        navPb: "En İyiler",
-        navAchievements: "Başarılar",
-        navGallery: "Galeri",
-        navContact: "İletişim",
-        heroClub: "Fenerbahçe Atletizm",
-        heroSubtitle: "Atletizm Sporcusu",
-        heroDesc: "Disiplinle şekillenen, performansla tanımlanan bir yolculuk.",
-        ctaJourney: "Yolculuğumu Keşfet",
-        ctaStats: "İstatistikleri Gör",
-        aboutKicker: "Hakkımda",
-        aboutTitle: "Mert Levi",
-        aboutCard1Label: "Sporculuk Yolculuğu",
-        aboutCard1Text: "[Buraya Fenerbahçe Atletizm çatısı altındaki başlangıç hikâyeni, antrenman düzenini ve branşlarını ekleyebilirsin.]",
-        aboutCard2Label: "Hedefler ve Disiplin",
-        aboutCard2Text: "[Buraya sezon hedeflerini, uzun vadeli planlarını ve seni motive eden ilkeleri yazabilirsin.]",
-        statsKicker: "Özet",
-        statsTitle: "Atletizm İstatistikleri",
-        statsNote: "Aşağıdaki değerler yer tutucudur. Gerçek derecelerini SITE_DATA içinden güncelleyebilirsin.",
-        pbKicker: "Dereceler",
-        pbTitle: "Kişisel En İyiler (PB)",
-        pbNote: "Tarih, rüzgâr ve yarış yeri bilgilerini eklemek için ilgili alanları düzenle.",
-        achKicker: "Zaman Çizelgesi",
-        achTitle: "Başarılar ve Dönüm Noktaları",
-        achNote: "Katıldığın yarışmaları, madalyaları veya önemli gelişmeleri kronolojik olarak buraya ekle.",
-        galKicker: "Medya",
-        galTitle: "Galeri",
-        galNote: "Yarış, kupa ve seyahat fotoğrafları.",
-        contactKicker: "Bağlantı",
-        contactTitle: "İletişim",
-        contactNote: "Sponsorluk, basın veya iş birliği için aşağıdaki bağlantılardan ulaşabilirsin.",
-        contactEmail: "E-posta Gönder",
-        footerCopy: "© 2026 Mert Levi",
-        footerClub: "mertlevi.github.io",
-        stats: [
-          { label: "100m Sprint", value: "—", meta: "Güncel sezon derecesi [Yer tutucu]" },
-          { label: "Uzun Atlama", value: "—", meta: "Güncel sezon derecesi [Yer tutucu]" },
-          { label: "Kişisel En İyiler", value: "—", meta: "Onaylı PB sayısı [Yer tutucu]" },
-          { label: "Mevcut Kulüp", value: "Fenerbahçe", meta: "Fenerbahçe Atletizm" }
-        ],
-        pbs: [
-          { label: "100m Sprint — PB", value: "— s", meta: "Tarih: [YYYY-AA-GG] · Yer: [Şehir] · Rüzgâr: [±0.0]" },
-          { label: "Uzun Atlama — PB", value: "— m", meta: "Tarih: [YYYY-AA-GG] · Yer: [Şehir] · Rüzgâr: [±0.0]" }
-        ],
-        timeline: [
-          { year: "2025", title: "Pist Derecesi ve Kupa", desc: "Türkiye Atletizm Federasyonu organizasyonundan kupa ve madalya karesi [Detay ekle]." },
-          { year: "[Yıl]", title: "Salon Uzun Atlama — #503", desc: "Fenerbahçe formasıyla salon yarışından kare [Detay ekle]." }
-        ],
-        gallery: [
-          { src: "ben2.jpeg", alt: "Salon uzun atlama yarışı #503", title: "Salon Uzun Atlama", note: "Fenerbahçe Atletizm — #503" },
-          { src: "ben4.jpg", alt: "Madalya ve kupa ile portre", title: "Madalya ve Kupa", note: "TAF organizasyonu" },
-          { src: "IMG-20250621-WA0000.jpg", alt: "Pistte kupa töreni", title: "Pist Töreni", note: "Takım ve kupa anı" },
-          { src: "ben6.jpg", alt: "Londra seyahati", title: "Londra", note: "Yurt dışı / seyahat" },
-          { src: "ben5.jpg", alt: "Sokak seyahati", title: "Seyahat", note: "Kadro / gezi anı" },
-          { src: "ben.jpeg", alt: "Portre", title: "Portre", note: "Etkinlik karesi" }
-        ]
-      },
-      en: {
-        pageTitle: "Mert Levi — Track & Field Athlete",
-        navAbout: "About",
-        navStats: "Statistics",
-        navPb: "Personal Bests",
-        navAchievements: "Achievements",
-        navGallery: "Gallery",
-        navContact: "Contact",
-        heroClub: "Fenerbahçe Athletics Club",
-        heroSubtitle: "Track & Field Athlete",
-        heroDesc: "Driven by discipline. Defined by performance.",
-        ctaJourney: "Explore My Journey",
-        ctaStats: "View My Statistics",
-        aboutKicker: "About Me",
-        aboutTitle: "Mert Levi",
-        aboutCard1Label: "Athletic Journey",
-        aboutCard1Text: "[Add your story with Fenerbahçe Athletics Club, training background, and core disciplines here.]",
-        aboutCard2Label: "Ambitions & Discipline",
-        aboutCard2Text: "[Share your season goals, long-term targets, and daily commitment here.]",
-        statsKicker: "Overview",
-        statsTitle: "Athletic Statistics",
-        statsNote: "Values below are placeholders. Update your real marks directly inside SITE_DATA.",
-        pbKicker: "Marks",
-        pbTitle: "Personal Bests (PB)",
-        pbNote: "Fill in date, wind, and venue details as you record verified results.",
-        achKicker: "Timeline",
-        achTitle: "Achievements & Milestones",
-        achNote: "Add competitions, medals, records, or key milestones chronologically.",
-        galKicker: "Media",
-        galTitle: "Gallery",
-        galNote: "Competition, trophy, and travel photos.",
-        contactKicker: "Connect",
-        contactTitle: "Contact",
-        contactNote: "Reach out for collaborations, press, or inquiries using the links below.",
-        contactEmail: "Send Email",
-        footerCopy: "© 2026 Mert Levi",
-        footerClub: "mertlevi.github.io",
-        stats: [
-          { label: "100m Sprint", value: "—", meta: "Current season mark [Placeholder]" },
-          { label: "Long Jump", value: "—", meta: "Current season mark [Placeholder]" },
-          { label: "Personal Bests", value: "—", meta: "Verified PB entries [Placeholder]" },
-          { label: "Current Club", value: "Fenerbahçe", meta: "Fenerbahçe Athletics Club" }
-        ],
-        pbs: [
-          { label: "100m Sprint — PB", value: "— s", meta: "Date: [YYYY-MM-DD] · Venue: [City] · Wind: [±0.0]" },
-          { label: "Long Jump — PB", value: "— m", meta: "Date: [YYYY-MM-DD] · Venue: [City] · Wind: [±0.0]" }
-        ],
-        timeline: [
-          { year: "2025", title: "Track Result & Trophy", desc: "Medal and trophy moment from a Turkish Athletics Federation event [Add details]." },
-          { year: "[Year]", title: "Indoor Long Jump — #503", desc: "Competing in Fenerbahçe singlet [Add details]." }
-        ],
-        gallery: [
-          { src: "ben2.jpeg", alt: "Indoor long jump #503", title: "Indoor Long Jump", note: "Fenerbahçe Athletics — #503" },
-          { src: "ben4.jpg", alt: "Portrait with medal and trophy", title: "Medal & Trophy", note: "TAF event" },
-          { src: "IMG-20250621-WA0000.jpg", alt: "Track trophy moment", title: "Track Ceremony", note: "Team & trophy" },
-          { src: "ben6.jpg", alt: "London trip", title: "London", note: "Travel" },
-          { src: "ben5.jpg", alt: "Street trip", title: "Travel", note: "Off-track moment" },
-          { src: "ben.jpeg", alt: "Portrait", title: "Portrait", note: "Event shot" }
-        ]
-      }
+    /**
+     * =================================================================
+     * ATHLETE_CONFIG — EDIT YOUR DATA HERE
+     * Update your real stats, personal bests, achievements, photos,
+     * and social links below without changing any HTML layout.
+     * =================================================================
+     */
+    const ATHLETE_CONFIG = {
+      email: "mertlevi01@gmail.com",
+      portraitUrl: "",
+
+      stats: [
+        {
+          value: "11.25 s",
+          label: { en: "100m Sprint", tr: "100m Koşu" },
+          note: { en: "Editable PB Placeholder", tr: "Güncellenebilir PB Alanı" },
+          accent: "gold",
+        },
+        {
+          value: "6.99 m",
+          label: { en: "Long Jump", tr: "Uzun Atlama" },
+          note: { en: "Editable PB Placeholder", tr: "Güncellenebilir PB Alanı" },
+          accent: "electric",
+        },
+        {
+          value: "PB / SB",
+          label: { en: "Personal Bests", tr: "Kişisel En İyiler" },
+          note: { en: "Season & All-Time", tr: "Sezon & Tüm Zamanlar" },
+          accent: "gold",
+        },
+        {
+          value: "FB",
+          label: { en: "Current Club", tr: "Mevcut Kulüp" },
+          note: { en: "Fenerbahçe Athletics Club", tr: "Fenerbahçe Atletizm Şubesi" },
+          accent: "electric",
+        },
+      ],
+
+      personalBests: [
+        {
+          event: { en: "100m Sprint", tr: "100m Koşu" },
+          mark: "11.25 s",
+          condition: { en: "Wind: +0.3 m/s", tr: "Rüzgar: +0.3 m/s" },
+          date: { en: "[Date Placeholder]", tr: "[Tarih Alanı]" },
+          location: { en: "[Turkiye Championship / Istanbul]", tr: "[Turkiye Yarışmasi / Istanbul]" },
+        },
+        {
+          event: { en: "Long Jump", tr: "Uzun Atlama" },
+          mark: "6.99 m",
+          condition: { en: "Wind: +0.2 m/s", tr: "Rüzgar: +0.2 m/s" },
+          date: { en: "[2026]", tr: "[2026]" },
+          location: { en: "[Turkiye Championship / Istanbul]", tr: "[Turkiye Yarışmasi / Istanbul]" },
+        },
+        {
+          event: { en: "200m / Secondary Event", tr: "200m / Ek Branş" },
+          mark: "--.-- s",
+          condition: { en: "Outdoor / Indoor", tr: "Açık / Salon" },
+          date: { en: "[Date Placeholder]", tr: "[Tarih Alanı]" },
+          location: { en: "[Competition / City]", tr: "[Yarışma / Şehir]" },
+        },
+      ],
+
+      achievements: [
+        {
+          year: "[Year]",
+          title: { en: "[Competition Name Placeholder]", tr: "[Yarışma Adı Alanı]" },
+          description: {
+            en: "[Add medal, ranking, record, or important athletic milestone here.]",
+            tr: "[Madalya, derece, rekor veya önemli sportif dönüm noktasını buraya ekleyin.]",
+          },
+          tag: { en: "Milestone", tr: "Dönüm Noktası" },
+        },
+        {
+          year: "[Year]",
+          title: { en: "Fenerbahçe Athletics Club", tr: "Fenerbahçe Atletizm Şubesi" },
+          description: {
+            en: "[Add joining date, team championships, or key club highlights.]",
+            tr: "[Kulübe katılım tarihi, takım şampiyonlukları veya öne çıkan başarıları ekleyin.]",
+          },
+          tag: { en: "Club", tr: "Kulüp" },
+        },
+        {
+          year: "[Year]",
+          title: { en: "[Personal Record Placeholder]", tr: "[Kişisel Rekor Alanı]" },
+          description: {
+            en: "[Record a breakthrough performance or qualification standard achieved.]",
+            tr: "[Elde edilen çıkış performansını veya baraj derecesini buraya yazın.]",
+          },
+          tag: { en: "Record", tr: "Rekor" },
+        },
+      ],
+
+      gallery: [
+        {
+          category: "training",
+          url: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80",
+          caption: { en: "Track Sprint Session (Placeholder)", tr: "Pist Sprint Antrenmanı (Örnek Görsel)" },
+        },
+        {
+          category: "competitions",
+          url: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1000&q=80",
+          caption: { en: "Championship Race Day (Placeholder)", tr: "Şampiyona Yarış Günü (Örnek Görsel)" },
+        },
+        {
+          category: "moments",
+          url: "https://images.unsplash.com/photo-1532444458054-01a7dd3e9fca?auto=format&fit=crop&w=1000&q=80",
+          caption: { en: "Stadium Focus (Placeholder)", tr: "Stadyum Odaklanması (Örnek Görsel)" },
+        },
+        {
+          category: "training",
+          url: "https://images.unsplash.com/photo-1519505907962-0a6cb0167c73?auto=format&fit=crop&w=1000&q=80",
+          caption: { en: "Explosive Conditioning (Placeholder)", tr: "Patlayıcı Güç Çalışması (Örnek Görsel)" },
+        },
+        {
+          category: "competitions",
+          url: "https://images.unsplash.com/photo-1541252260730-0412e8e2108e?auto=format&fit=crop&w=1000&q=80",
+          caption: { en: "Starting Blocks (Placeholder)", tr: "Çıkış Takozu (Örnek Görsel)" },
+        },
+        {
+          category: "moments",
+          url: "https://images.unsplash.com/photo-1486218119243-13883505764c?auto=format&fit=crop&w=1000&q=80",
+          caption: { en: "Road to Next Season (Placeholder)", tr: "Yeni Sezon Hazırlığı (Örnek Görsel)" },
+        },
+      ],
+
+      socials: [
+        { name: "Instagram", url: "https://instagram.com/" },
+        { name: "X / Twitter", url: "https://x.com/" },
+        { name: "LinkedIn", url: "https://linkedin.com/" },
+        { name: "World Athletics", url: "https://worldathletics.org/" },
+      ],
     };
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    /**
+     * =================================================================
+     * BILINGUAL TRANSLATIONS (EN / TR)
+     * =================================================================
+     */
+    const TRANSLATIONS = {
+      en: {
+        nav: {
+          about: "About",
+          stats: "Statistics",
+          pbs: "Personal Bests",
+          achievements: "Achievements",
+          gallery: "Gallery",
+          contact: "Contact",
+        },
+        hero: {
+          club: "Fenerbahçe Athletics Club",
+          subtitle: "TRACK & FIELD ATHLETE",
+          tagline: "Driven by discipline. Defined by performance.",
+          ctaJourney: "Explore My Journey",
+          ctaStats: "View My Statistics",
+          scroll: "Scroll",
+        },
+        about: {
+          kicker: "01 / Profile",
+          title: 'About <span class="text-gold-400">Me</span>',
+          badgeRole: "Fenerbahçe Athletics Club",
+          photoNote: "Photo Placeholder",
+          lead: "I am Mert Levi, a Turkish track and field athlete proudly representing Fenerbahçe Athletics Club. My focus is built on relentless preparation, technical precision, and competing with purpose on the track and in the field.",
+          journeyTitle: "Athletic Journey",
+          journeyText: "[Editable Placeholder: Share how you started in track and field, your progression through youth and senior categories, and your path to Fenerbahçe Athletics Club.]",
+          ambitionsTitle: "Ambitions",
+          ambitionsText: "[Editable Placeholder: Outline your upcoming season targets, national championship goals, and international competition ambitions.]",
+          disciplineTitle: "Discipline & Dedication",
+          disciplineText: "Every fraction of a second and every centimeter is earned long before competition day. From explosive sprint mechanics to strength, recovery, and mental resilience, consistency defines the standard.",
+        },
+        stats: {
+          kicker: "02 / Metrics",
+          title: 'Athletic <span class="text-gold-400">Statistics</span>',
+          note: 'All figures are editable placeholders ready to be updated inside <code class="text-electric-400">ATHLETE_CONFIG</code>.',
+        },
+        pbs: {
+          kicker: "03 / Benchmarks",
+          title: 'Personal <span class="text-gold-400">Bests</span>',
+        },
+        achievements: {
+          kicker: "04 / Milestones",
+          title: 'Achievements <span class="text-gold-400">Timeline</span>',
+          subtitle: "Competitions, medals, records, and defining milestones. Replace placeholders below with your verified results.",
+        },
+        gallery: {
+          kicker: "05 / Visuals",
+          title: 'Athlete <span class="text-gold-400">Gallery</span>',
+          all: "All",
+          training: "Training",
+          competitions: "Competitions",
+          moments: "Moments",
+        },
+        contact: {
+          kicker: "06 / Connect",
+          title: 'Get In <span class="text-gold-400">Touch</span>',
+          subtitle: "For sponsorships, media inquiries, or athletic collaborations, reach out via email or social channels.",
+          emailLabel: "Direct Email",
+          clubLabel: "Fenerbahçe Athletics Club • Istanbul, Türkiye",
+          socialLabel: "Social Profiles",
+          name: "Full Name",
+          email: "Email Address",
+          subject: "Subject",
+          message: "Message",
+          send: "Send Message",
+          toastError: "Please fill in your name, a valid email, and a message.",
+          toastSuccess: "Message validated! Connect Formspree or EmailJS for live delivery.",
+        },
+        footer: {
+          copy: "© 2026 Mert Levi. All rights reserved.",
+          club: "Fenerbahçe Athletics Club",
+          top: "Back to Top",
+        },
+      },
+      tr: {
+        nav: {
+          about: "Hakkımda",
+          stats: "İstatistikler",
+          pbs: "Kişisel En İyiler",
+          achievements: "Başarılar",
+          gallery: "Galeri",
+          contact: "İletişim",
+        },
+        hero: {
+          club: "Fenerbahçe Atletizm Şubesi",
+          subtitle: "ATLETİZM SPORCUSU",
+          tagline: "Disiplinle yönlendirilen. Performansla tanımlanan.",
+          ctaJourney: "Yolculuğumu Keşfet",
+          ctaStats: "İstatistiklerimi Gör",
+          scroll: "Kaydır",
+        },
+        about: {
+          kicker: "01 / Profil",
+          title: 'Hakkım<span class="text-gold-400">da</span>',
+          badgeRole: "Fenerbahçe Atletizm Şubesi",
+          photoNote: "Fotoğraf Alanı",
+          lead: "Ben Mert Levi, Fenerbahçe Atletizm Şubesi'ni gururla temsil eden bir Türk atletizm sporcusuyum. Odak noktam; kararlı hazırlık, teknik hassasiyet ve pistte en yüksek performansla yarışmaktır.",
+          journeyTitle: "Atletizm Yolculuğum",
+          journeyText: "[Düzenlenebilir Alan: Atletizme nasıl başladığınızı, alt yaş kategorilerinden bugüne gelişiminizi ve Fenerbahçe Atletizm Şubesi'ne uzanan yolculuğunuzu yazın.]",
+          ambitionsTitle: "Hedeflerim",
+          ambitionsText: "[Düzenlenebilir Alan: Önümüzdeki sezon hedeflerinizi, Türkiye şampiyonası planlarınızı ve uluslararası yarışma hedeflerinizi paylaşın.]",
+          disciplineTitle: "Disiplin ve Adanmışlık",
+          disciplineText: "Saniyenin her kesri ve her santimetre yarışma gününden çok önce kazanılır. Patlayıcı sprint tekniğinden kuvvet, toparlanma ve zihinsel dayanıklılığa kadar istikrar standardı belirler.",
+        },
+        stats: {
+          kicker: "02 / Veriler",
+          title: 'Atletik <span class="text-gold-400">İstatistikler</span>',
+          note: 'Tüm değerler <code class="text-electric-400">ATHLETE_CONFIG</code> içinden kolayca güncellenebilir.',
+        },
+        pbs: {
+          kicker: "03 / Dereceler",
+          title: 'Kişisel <span class="text-gold-400">En İyiler</span>',
+        },
+        achievements: {
+          kicker: "04 / Dönüm Noktaları",
+          title: 'Başarı <span class="text-gold-400">Zaman Çizelgesi</span>',
+          subtitle: "Yarışmalar, madalyalar, rekorlar ve önemli dönüm noktaları. Gerçek derecelerinizi aşağıdaki alanlara ekleyebilirsiniz.",
+        },
+        gallery: {
+          kicker: "05 / Görseller",
+          title: 'Sporcu <span class="text-gold-400">Galerisi</span>',
+          all: "Tümü",
+          training: "Antrenman",
+          competitions: "Yarışmalar",
+          moments: "Anlar",
+        },
+        contact: {
+          kicker: "06 / İletişim",
+          title: 'İletişime <span class="text-gold-400">Geçin</span>',
+          subtitle: "Sponsorluk, medya talepleri veya iş birlikleri için e-posta ya da sosyal medya üzerinden ulaşabilirsiniz.",
+          emailLabel: "Doğrudan E-posta",
+          clubLabel: "Fenerbahçe Atletizm Şubesi • İstanbul, Türkiye",
+          socialLabel: "Sosyal Profiller",
+          name: "Ad Soyad",
+          email: "E-posta Adresi",
+          subject: "Konu",
+          message: "Mesaj",
+          send: "Mesaj Gönder",
+          toastError: "Lütfen adınızı, geçerli bir e-posta adresini ve mesajınızı girin.",
+          toastSuccess: "Mesaj doğrulandı! Canlı gönderim için Formspree veya EmailJS bağlayabilirsiniz.",
+        },
+        footer: {
+          copy: "© 2026 Mert Levi. Tüm hakları saklıdır.",
+          club: "Fenerbahçe Atletizm Şubesi",
+          top: "Yukarı Çık",
+        },
+      },
+    };
+
+    let currentLang = "en";
+    let currentFilter = "all";
+
+    // Helper: nested key lookup
+    function getTranslation(obj, path) {
+      return path.split(".").reduce((acc, part) => acc && acc[part], obj);
     }
 
-    function setLang(lang) {
-      const d = SITE_DATA[lang] || SITE_DATA.tr;
-      document.documentElement.lang = lang;
-      document.title = d.pageTitle;
+    // Render Statistics
+    function renderStats() {
+      const container = document.getElementById("stats-grid");
+      container.innerHTML = ATHLETE_CONFIG.stats
+        .map((stat) => {
+          const isGold = stat.accent === "gold";
+          return `
+            <div class="glass-card rounded-2xl p-6 relative overflow-hidden group">
+              <div class="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r ${
+                isGold ? "from-transparent via-gold-400 to-transparent" : "from-transparent via-electric-400 to-transparent"
+              } opacity-60 group-hover:opacity-100 transition-opacity"></div>
+              <p class="text-xs uppercase tracking-widest text-slate-400 mb-3">${stat.label[currentLang]}</p>
+              <p class="font-display text-4xl sm:text-5xl font-bold tracking-tight ${
+                isGold ? "text-gold-400" : "text-electric-400"
+              }">${stat.value}</p>
+              <p class="mt-3 text-xs text-slate-500">${stat.note[currentLang]}</p>
+            </div>
+          `;
+        })
+        .join("");
+    }
 
+    // Render Personal Bests
+    function renderPBs() {
+      const container = document.getElementById("pbs-grid");
+      container.innerHTML = ATHLETE_CONFIG.personalBests
+        .map(
+          (pb) => `
+          <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-electric-400">${pb.event[currentLang]}</span>
+                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+              </div>
+              <p class="font-display text-5xl font-bold text-white tracking-tight">${pb.mark}</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-white/10 space-y-1.5 text-xs text-slate-400">
+              <p>${pb.condition[currentLang]}</p>
+              <p class="text-slate-500">${pb.date[currentLang]} &bull; ${pb.location[currentLang]}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // Render Achievements Timeline
+    function renderTimeline() {
+      const container = document.getElementById("timeline-container");
+      container.innerHTML = ATHLETE_CONFIG.achievements
+        .map((item, idx) => {
+          const isLeft = idx % 2 === 0;
+          return `
+            <div class="relative flex flex-col sm:flex-row items-start sm:items-center reveal visible">
+              <div class="w-full sm:w-1/2 pl-12 sm:pl-0 ${isLeft ? "sm:pr-10 sm:text-right" : "sm:ml-auto sm:pl-10"}">
+                <div class="glass-card rounded-2xl p-6 inline-block w-full text-left ${isLeft ? "sm:text-right" : ""}">
+                  <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-widest bg-gold-500/15 text-gold-400 border border-gold-500/25 mb-3">
+                    ${item.year} &bull; ${item.tag[currentLang]}
+                  </span>
+                  <h3 class="font-display text-2xl font-bold text-white uppercase tracking-wide">${item.title[currentLang]}</h3>
+                  <p class="mt-2 text-sm text-slate-400 leading-relaxed">${item.description[currentLang]}</p>
+                </div>
+              </div>
+              <!-- Timeline Dot -->
+              <div class="absolute left-4 sm:left-1/2 -translate-x-1/2 top-7 sm:top-auto w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-gold-400 shadow-[0_0_12px_rgba(212,175,55,0.6)]"></div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    // Render Gallery
+    function renderGallery() {
+      const container = document.getElementById("gallery-grid");
+      const filtered = ATHLETE_CONFIG.gallery.filter(
+        (img) => currentFilter === "all" || img.category === currentFilter
+      );
+      container.innerHTML = filtered
+        .map(
+          (img, idx) => `
+          <button type="button" data-index="${idx}" class="gallery-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-navy-900 border border-white/10 hover:border-gold-400/50 transition-all text-left">
+            <img
+              src="${img.url}"
+              alt="${img.caption[currentLang]}"
+              onerror="this.src='https://placehold.co/800x600/0b1120/d4af37?text=MERT+LEVI'"
+              class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+              loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity flex items-end p-5">
+              <div>
+                <p class="text-[10px] uppercase tracking-widest text-gold-400 mb-1">${TRANSLATIONS[currentLang].gallery[img.category]}</p>
+                <p class="text-sm font-medium text-white">${img.caption[currentLang]}</p>
+              </div>
+            </div>
+          </button>
+        `
+        )
+        .join("");
+
+      // Attach Lightbox listeners
+      document.querySelectorAll(".gallery-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = filtered[Number(btn.dataset.index)];
+          openLightbox(item.url, item.caption[currentLang]);
+        });
+      });
+    }
+
+    // Render Social Links
+    function renderSocials() {
+      const container = document.getElementById("social-links");
+      container.innerHTML = ATHLETE_CONFIG.socials
+        .map(
+          (s) => `
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-obsidian/70 border border-white/10 hover:border-electric-400/60 text-xs font-medium text-slate-200 hover:text-electric-400 transition-all text-center">
+            ${s.name}
+          </a>
+        `
+        )
+        .join("");
+    }
+
+    // Apply Language
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Update toggle buttons
+      const enBtn = document.getElementById("lang-en");
+      const trBtn = document.getElementById("lang-tr");
+      if (lang === "en") {
+        enBtn.className = "px-3 py-1 rounded-full transition-all bg-gold-500 text-obsidian";
+        trBtn.className = "px-3 py-1 rounded-full transition-all text-slate-300 hover:text-white";
+      } else {
+        trBtn.className = "px-3 py-1 rounded-full transition-all bg-gold-500 text-obsidian";
+        enBtn.className = "px-3 py-1 rounded-full transition-all text-slate-300 hover:text-white";
+      }
+
+      // Translate static text nodes
       document.querySelectorAll("[data-i18n]").forEach((el) => {
         const key = el.getAttribute("data-i18n");
-        if (d[key]) el.textContent = d[key];
+        const value = getTranslation(TRANSLATIONS[lang], key);
+        if (value) el.innerHTML = value;
       });
 
-      document.getElementById("stats-grid").innerHTML = d.stats
-        .map((s) => `
-          <article class="card">
-            <p class="card-label">${escapeHtml(s.label)}</p>
-            <p class="card-value">${escapeHtml(s.value)}</p>
-            <p class="card-meta">${escapeHtml(s.meta)}</p>
-          </article>
-        `).join("");
-
-      document.getElementById("pb-grid").innerHTML = d.pbs
-        .map((p) => `
-          <article class="card">
-            <p class="card-label">${escapeHtml(p.label)}</p>
-            <p class="card-value">${escapeHtml(p.value)}</p>
-            <p class="card-meta">${escapeHtml(p.meta)}</p>
-          </article>
-        `).join("");
-
-      document.getElementById("timeline-list").innerHTML = d.timeline
-        .map((t) => `
-          <article class="timeline-item">
-            <p class="timeline-year">${escapeHtml(t.year)}</p>
-            <h3 class="timeline-title">${escapeHtml(t.title)}</h3>
-            <p class="timeline-desc">${escapeHtml(t.desc)}</p>
-          </article>
-        `).join("");
-
-      document.getElementById("gallery-grid").innerHTML = d.gallery
-        .map((g) => `
-          <figure class="gallery-card">
-            <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.alt)}" loading="lazy" />
-            <figcaption class="gallery-caption">
-              <strong>${escapeHtml(g.title)}</strong>
-              <span>${escapeHtml(g.note)}</span>
-            </figcaption>
-          </figure>
-        `).join("");
-
-      document.getElementById("btn-tr").classList.toggle("active", lang === "tr");
-      document.getElementById("btn-en").classList.toggle("active", lang === "en");
-
-      try { localStorage.setItem("lang", lang); } catch (_) {}
+      // Re-render dynamic data sections
+      renderStats();
+      renderPBs();
+      renderTimeline();
+      renderGallery();
     }
 
-    const savedLang = (() => {
-      try { return localStorage.getItem("lang"); } catch (_) { return null; }
-    })();
-    const defaultLang = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "tr";
-    setLang(savedLang || defaultLang);
+    // Lightbox Functions
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+
+    function openLightbox(url, caption) {
+      lightboxImg.src = url;
+      lightboxCaption.textContent = caption;
+      lightbox.classList.remove("hidden");
+      lightbox.classList.add("flex");
+    }
+
+    function closeLightbox() {
+      lightbox.classList.add("hidden");
+      lightbox.classList.remove("flex");
+    }
+
+    // Toast Notification
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = message;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 4000);
+    }
+
+    // Initialize App
+    document.addEventListener("DOMContentLoaded", () => {
+      // Populate email & portrait from config
+      const emailLink = document.getElementById("contact-email-link");
+      emailLink.href = `mailto:${ATHLETE_CONFIG.email}`;
+      emailLink.textContent = ATHLETE_CONFIG.email;
+      document.getElementById("athlete-portrait").src = ATHLETE_CONFIG.portraitUrl;
+
+      renderSocials();
+      setLanguage("en");
+
+      // Language Switcher Events
+      document.getElementById("lang-en").addEventListener("click", () => setLanguage("en"));
+      document.getElementById("lang-tr").addEventListener("click", () => setLanguage("tr"));
+
+      // Mobile Menu Toggle
+      const mobileBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+      document.querySelectorAll(".mobile-link").forEach((link) => {
+        link.addEventListener("click", () => mobileMenu.classList.add("hidden"));
+      });
+
+      // Gallery Filters
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll(".filter-btn").forEach((b) => {
+            b.className = "filter-btn px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-widest transition-all bg-navy-900 text-slate-300 border border-white/10 hover:border-gold-400/50";
+          });
+          btn.className = "filter-btn active px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-widest transition-all bg-gold-500 text-obsidian";
+          renderGallery();
+        });
+      });
+
+      // Lightbox Close Events
+      document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Contact Form Validation
+      document.getElementById("contact-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("form-name").value.trim();
+        const email = document.getElementById("form-email").value.trim();
+        const message = document.getElementById("form-message").value.trim();
+        const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!name || !validEmail || !message) {
+          showToast(TRANSLATIONS[currentLang].contact.toastError);
+          return;
+        }
+        showToast(TRANSLATIONS[currentLang].contact.toastSuccess);
+        e.target.reset();
+      });
+
+      // IntersectionObserver for Scroll Reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    });
   </script>
 </body>
 </html>
