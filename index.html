@@ -1,1 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mert Levi</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 24px; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { font-weight: 700; font-size: 1.25rem; }
+    .lang-switch { display: flex; gap: 8px; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .hero { padding: 64px 0 40px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
+    .hero p { color: var(--muted); max-width: 600px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">Mert Levi</div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button id="btn-tr" type="button" onclick="setLang('tr')">TR</button>
+        <button id="btn-en" type="button" onclick="setLang('en')">EN</button>
+      </div>
+    </header>
 
+    <main>
+      <section class="hero">
+        <h1 data-i18n="heroTitle"></h1>
+        <p data-i18n="heroDesc"></p>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2 data-i18n="aboutTitle"></h2>
+          <p data-i18n="aboutText"></p>
+        </article>
+        <article class="card">
+          <h2 data-i18n="workTitle"></h2>
+          <p data-i18n="workText"></p>
+        </article>
+        <article class="card">
+          <h2 data-i18n="contactTitle"></h2>
+          <p data-i18n="contactText"></p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span data-i18n="footerCopy"></span>
+      <a href="mailto:ornek@alanadi.com">ornek@alanadi.com</a>
+    </footer>
+  </div>
+
+  <script>
+    const translations = {
+      tr: {
+        title: "Mert Levi — Kişisel Web Sitesi",
+        heroTitle: "Merhaba, ben Mert Levi.",
+        heroDesc: "Projelerimi, çalışmalarımı ve iletişim bilgilerimi paylaştığım kişisel sayfam.",
+        aboutTitle: "Hakkımda",
+        aboutText: "Buraya kısa özgeçmişini veya odaklandığın alanları ekleyebilirsin.",
+        workTitle: "Projeler",
+        workText: "Öne çıkan işlerini, GitHub bağlantılarını veya portföy notlarını buraya yaz.",
+        contactTitle: "İletişim",
+        contactText: "E-posta, LinkedIn veya sosyal medya hesaplarını paylaşabilirsin.",
+        footerCopy: "© 2026 Mert Levi"
+      },
+      en: {
+        title: "Mert Levi — Personal Website",
+        heroTitle: "Hi, I'm Mert Levi.",
+        heroDesc: "My personal site sharing projects, work, and contact details.",
+        aboutTitle: "About",
+        aboutText: "Add a short bio or the areas you focus on here.",
+        workTitle: "Projects",
+        workText: "List your featured work, GitHub links, or portfolio notes here.",
+        contactTitle: "Contact",
+        contactText: "Share your email, LinkedIn, or social profiles.",
+        footerCopy: "© 2026 Mert Levi"
+      }
+    };
+
+    function setLang(lang) {
+      const dict = translations[lang] || translations.tr;
+      document.documentElement.lang = lang;
+      document.title = dict.title;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.getElementById("btn-tr").classList.toggle("active", lang === "tr");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      try { localStorage.setItem("lang", lang); } catch (_) {}
+    }
+
+    const saved = (() => {
+      try { return localStorage.getItem("lang"); } catch (_) { return null; }
+    })();
+    const browserLang = (navigator.language || "").toLowerCase().startsWith("en") ? "en" : "tr";
+    setLang(saved || browserLang);
+  </script>
+</body>
+</html>
